@@ -12,8 +12,8 @@ export const metadata = {
   },
   openGraph: {
     title: 'Contact | Labflow',
-    description: 'Talk to Labflow about putting agentic control on your bench.',
-    url: 'https://aivalanche.com/contact',
+    description: 'Ask the Labflow team about your test setup.',
+    url: 'https://www.aivalanche.de/contact',
     type: 'website',
   },
 }
@@ -25,20 +25,9 @@ export default function ContactPage() {
 
       <section className="lf-page-hero">
         <div className="container">
-          <div className="meta-row">
-            <div className="cell">CONTACT · LF-CTX</div>
-            <div className="cell">REPLY · WITHIN 1 BIZ-DAY</div>
-            <div className="cell" />
-            <div className="cell" style={{ justifyContent: 'flex-end' }}>
-              SUPPORT · OPS@LABFLOW
-            </div>
-          </div>
-          <div className="lf-eyebrow">08 / CONTACT</div>
-          <h1 className="lf-h1 medium">Talk to the bench team.</h1>
-          <p className="lf-lede">
-            Evaluating Labflow for your lab? Need help wiring up a specific SMU, scope, or DAQ? The team that builds the
-            drivers answers the email — usually within a working day.
-          </p>
+          <div className="lf-eyebrow">CONTACT</div>
+          <h1 className="lf-h1 medium">Contact the Labflow team.</h1>
+          <p className="lf-lede">Ask about a demo, a specific instrument or setting up Labflow in your lab.</p>
         </div>
       </section>
 
@@ -51,10 +40,10 @@ export default function ContactPage() {
                 Walkthroughs, pilots, and procurement questions.
               </p>
               <a
-                href="mailto:hello@aivalanche.com"
+                href="mailto:support@aivalanche.de"
                 className="mono upp"
                 style={{ color: 'var(--orange)', fontSize: 12, letterSpacing: '.1em' }}>
-                hello@aivalanche.com →
+                support@aivalanche.de →
               </a>
             </div>
             <div>
@@ -91,7 +80,7 @@ export default function ContactPage() {
                   <h3>Direct email</h3>
                   <p>Hits the engineering inbox.</p>
                 </div>
-                <a href="mailto:hello@aivalanche.com">hello@aivalanche.com</a>
+                <a href="mailto:support@aivalanche.de">support@aivalanche.de</a>
               </li>
               <li>
                 <div>
@@ -105,7 +94,7 @@ export default function ContactPage() {
                   <h3>Press &amp; partnerships</h3>
                   <p>Vendor integrations, lab partnerships.</p>
                 </div>
-                <a href="mailto:hello@aivalanche.com">hello@aivalanche.com</a>
+                <a href="mailto:support@aivalanche.de">support@aivalanche.de</a>
               </li>
             </ul>
           </div>

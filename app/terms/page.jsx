@@ -14,14 +14,6 @@ export default function TermsPage() {
 
       <section className="lf-page-hero">
         <div className="container">
-          <div className="meta-row">
-            <div className="cell">LEGAL · LF-LGL</div>
-            <div className="cell">DOC · TERMS</div>
-            <div className="cell" />
-            <div className="cell" style={{ justifyContent: 'flex-end' }}>
-              REV · 2026-Q2
-            </div>
-          </div>
           <div className="lf-eyebrow">LEGAL / TERMS</div>
           <h1 className="lf-h1 medium">Terms of service.</h1>
           <p className="lf-lede">
@@ -47,8 +39,8 @@ export default function TermsPage() {
             <h2>Data &amp; logs</h2>
             <p>
               We retain run transcripts, samples and signed report manifests for the duration of your subscription so
-              the platform can deliver its reproducibility guarantees. See the{' '}
-              <a href="/privacy">privacy policy</a> for full details.
+              the platform can deliver its reproducibility guarantees. See the <a href="/privacy">privacy policy</a> for
+              full details.
             </p>
             <h2>Liability</h2>
             <p>

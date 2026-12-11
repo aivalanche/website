@@ -2,7 +2,7 @@ import Footer from '@/components/footer/Footer'
 import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 import Link from 'next/link'
 
-const siteUrl = 'https://aivalanche.com'
+const siteUrl = 'https://www.aivalanche.de'
 const pageUrl = `${siteUrl}/openclaw`
 
 export const metadata = {
@@ -98,14 +98,6 @@ export default function OpenClawPage() {
 
       <section className="lf-page-hero">
         <div className="container">
-          <div className="meta-row">
-            <div className="cell">PRODUCT · LF-INT</div>
-            <div className="cell">LAYER · CHAT / CRM / TICKETING</div>
-            <div className="cell" />
-            <div className="cell" style={{ justifyContent: 'flex-end' }}>
-              42 CONNECTORS · 11 SURFACES
-            </div>
-          </div>
           <div className="lf-eyebrow">OPENCLAW / INTEGRATION LAYER</div>
           <h1 className="lf-h1 medium">OpenClaw connects every surface to the bench.</h1>
           <p className="lf-lede">
@@ -180,10 +172,7 @@ export default function OpenClawPage() {
           <p className="lf-lede" style={{ margin: '0 auto 24px' }}>
             We show you in 20 minutes how OpenClaw wires Labflow into your existing chat, CRM and ticketing tools.
           </p>
-          <Link
-            href="/request-demo"
-            className="btn orange"
-            style={{ display: 'inline-flex', height: 48 }}>
+          <Link href="/request-demo" className="btn orange" style={{ display: 'inline-flex', height: 48 }}>
             Request an OpenClaw demo <span className="arr">→</span>
           </Link>
         </div>

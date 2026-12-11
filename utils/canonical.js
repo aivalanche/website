@@ -4,13 +4,13 @@
  * @returns {string} The full canonical URL
  */
 export function getCanonicalUrl(path) {
-    const baseUrl = 'https://aivalanche.com';
-    // Remove hash fragments as they shouldn't be in canonical URLs
-    const pathWithoutHash = path.split('#')[0];
-    // Remove trailing slash except for homepage
-    const cleanPath = pathWithoutHash === '/' ? '/' : pathWithoutHash.replace(/\/$/, '');
+  const baseUrl = 'https://www.aivalanche.de'
+  // Remove hash fragments as they shouldn't be in canonical URLs
+  const pathWithoutHash = path.split('#')[0]
+  // Remove trailing slash except for homepage
+  const cleanPath = pathWithoutHash === '/' ? '/' : pathWithoutHash.replace(/\/$/, '')
 
-    return `${baseUrl}${cleanPath}`;
+  return `${baseUrl}${cleanPath}`
 }
 
 /**
@@ -19,7 +19,5 @@ export function getCanonicalUrl(path) {
  * @returns {JSX.Element} Canonical link element
  */
 export function CanonicalLink({ path }) {
-    return (
-        <link rel="canonical" href={getCanonicalUrl(path)} />
-    );
-} 
+  return <link rel="canonical" href={getCanonicalUrl(path)} />
+}

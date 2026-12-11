@@ -7,7 +7,7 @@ import sharp from 'sharp'
 import pngToIco from 'png-to-ico'
 
 const root = path.resolve(new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
-const SVG_PATH = path.join(root, 'public', 'images', 'logo_svg_black.svg')
+const SVG_PATH = path.join(root, 'public', 'images', 'labflow-icon.svg')
 const ICONS_DIR = path.join(root, 'public', 'icons')
 
 // background = transparent. Sizes we ship.

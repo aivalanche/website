@@ -1,4 +1,4 @@
-const SITE_URL = 'https://aivalanche.com'
+const SITE_URL = 'https://www.aivalanche.de'
 const DEFAULT_OG_IMAGE = '/images/labflow-control-diagram-generated.webp'
 
 export function pageMetadata({ title, description, path, keywords, image }) {

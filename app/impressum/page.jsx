@@ -14,14 +14,6 @@ export default function ImpressumPage() {
 
       <section className="lf-page-hero">
         <div className="container">
-          <div className="meta-row">
-            <div className="cell">LEGAL · LF-LGL</div>
-            <div className="cell">DOC · IMPRESSUM</div>
-            <div className="cell" />
-            <div className="cell" style={{ justifyContent: 'flex-end' }}>
-              JURISDICTION · DE / EU
-            </div>
-          </div>
           <div className="lf-eyebrow">LEGAL / IMPRESSUM</div>
           <h1 className="lf-h1 medium">Impressum.</h1>
           <p className="lf-lede">

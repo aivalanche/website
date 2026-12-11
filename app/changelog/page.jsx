@@ -122,20 +122,9 @@ export default function ChangelogPage() {
 
       <section className="lf-page-hero">
         <div className="container">
-          <div className="meta-row">
-            <div className="cell">SECTION · LF-CHG</div>
-            <div className="cell">LATEST · v4.2.1</div>
-            <div className="cell">CADENCE · ~2 / MONTH</div>
-            <div className="cell" style={{ justifyContent: 'flex-end' }}>
-              RSS · /changelog.xml
-            </div>
-          </div>
-          <div className="lf-eyebrow">07 / CHANGELOG</div>
-          <h1 className="lf-h1">What shipped. When. Why.</h1>
-          <p className="lf-lede">
-            We release on Tuesdays. Patches are SemVer; behaviour changes get the bench&apos;s attention via a banner in
-            the console. Subscribe to /changelog.xml for the feed.
-          </p>
+          <div className="lf-eyebrow">CHANGELOG</div>
+          <h1 className="lf-h1">What’s new in Labflow</h1>
+          <p className="lf-lede">See new features, instrument support and fixes in each release.</p>
         </div>
       </section>
 
@@ -246,14 +235,11 @@ export default function ChangelogPage() {
         <div className="container">
           <div className="lf-grid-2">
             <div className="lf-card-orange lf-card">
-              <h3>Stay current.</h3>
-              <p>Subscribe to the RSS feed at /changelog.xml or watch the release banner in the console.</p>
-              <div style={{ marginTop: 18, display: 'flex', gap: 10 }}>
-                <Link className="btn" href="/changelog.xml" style={{ borderColor: '#fff', color: '#fff' }}>
-                  RSS feed
-                </Link>
+              <h3>See Labflow in action</h3>
+              <p>Walk through a test with our team.</p>
+              <div style={{ marginTop: 18 }}>
                 <Link className="btn" href="/request-demo" style={{ borderColor: '#fff', color: '#fff' }}>
-                  Try latest <span className="arr">→</span>
+                  Book a demo <span className="arr">→</span>
                 </Link>
               </div>
             </div>

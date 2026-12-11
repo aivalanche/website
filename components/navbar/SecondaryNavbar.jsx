@@ -1,63 +1,111 @@
 'use client'
-import Link from 'next/link'
 
-const navItems = [
-  { label: 'Product', href: '/product', has: true },
-  { label: 'Instruments', href: '/instruments', has: true },
-  { label: 'Agents', href: '/agents', has: false },
-  { label: 'Protocols', href: '/protocols', has: false },
-  { label: 'Docs', href: '/docs', has: true },
-  { label: 'Pricing', href: '/pricing', has: false },
-  { label: 'Changelog', href: '/changelog', has: false },
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import Brand from '@/components/labflow/Brand'
+
+const links = [
+  ['How it works', '/#how-it-works'],
+  ['Instruments', '/instruments'],
+  ['Pricing', '/pricing'],
+]
+
+const resources = [
+  ['Product overview', '/product'],
+  ['Getting started', '/docs'],
+  ['AI agent', '/agents'],
+  ['Test protocols', '/protocols'],
+  ['Changelog', '/changelog'],
+  ['Contact', '/contact'],
 ]
 
 export default function SecondaryNavbar() {
-  return (
-    <>
-      <div className="utility">
-        <div className="row mono upp container">
-          <span>
-            <span className="sq" />
-            LABFLOW / SYSTEMS ONLINE
-          </span>
-          <span className="grow" />
-          <span>SESSION ID · LF-23421-U8-FWD</span>
-          <span>·</span>
-          <span>
-            <span className="blink" />3 INSTRUMENTS CONNECTED
-          </span>
-          <span>·</span>
-          <span>BENCH · BAY 04</span>
-          <span>·</span>
-          <span>v4.2.1</span>
-        </div>
-      </div>
+  const path = usePathname()
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const nav = useRef(null)
+  const menuButton = useRef(null)
+  const resourcesButton = useRef(null)
 
-      <div className="container">
-        <nav className="top">
-          <Link href="/" className="brand">
-            <img className="mark" src="/images/logo_svg_black.svg" alt="Labflow" width="32" height="35" />
-            LABFLOW
-            <span style={{ fontSize: 14, color: 'var(--ink-2)', fontWeight: 500, marginLeft: -6 }}>®</span>
-          </Link>
-          <ul>
-            {navItems.map((item) => (
-              <li key={item.label} className={item.has ? 'has' : ''}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
-          <div style={{ flex: 1 }} />
-          <div className="nav-cta">
-            <Link className="btn" href="/request-demo">
-              Early access · we&apos;ll call you
-            </Link>
-            <Link className="btn solid" href="/request-demo">
-              Open console <span className="arr">→</span>
-            </Link>
+  function closeMenus() {
+    setExpanded(false)
+    setMobileOpen(false)
+  }
+
+  useEffect(() => {
+    if (!expanded && !mobileOpen) return
+    function outside(event) {
+      if (!nav.current?.contains(event.target)) closeMenus()
+    }
+    function escape(event) {
+      if (event.key !== 'Escape') return
+      if (expanded) {
+        setExpanded(false)
+        resourcesButton.current?.focus()
+      } else {
+        closeMenus()
+        menuButton.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [expanded, mobileOpen])
+
+  const renderLink = ([label, href]) => (
+    <Link key={href} href={href} onClick={closeMenus} aria-current={path === href ? 'page' : undefined}>
+      {label}
+    </Link>
+  )
+
+  return (
+    <header className="lf-header">
+      <nav className="lf-nav container" aria-label="Main" ref={nav}>
+        <Brand onClick={closeMenus} />
+        <button
+          type="button"
+          className="lf-menu-toggle"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
+          aria-controls="navigation-links"
+          ref={menuButton}
+          onClick={() => {
+            setExpanded(false)
+            setMobileOpen(!mobileOpen)
+          }}>
+          {mobileOpen ? <X /> : <Menu />}
+        </button>
+        <div className="lf-links" id="navigation-links" data-open={mobileOpen}>
+          {links.map(renderLink)}
+          <div
+            className="lf-resources"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false)
+            }}>
+            <button
+              type="button"
+              ref={resourcesButton}
+              aria-expanded={expanded}
+              aria-controls="resource-links"
+              onClick={() => setExpanded(!expanded)}>
+              Resources <ChevronDown size={15} aria-hidden />
+            </button>
+            <div className="lf-dropdown" id="resource-links" hidden={!expanded}>
+              {resources.map(renderLink)}
+            </div>
           </div>
-        </nav>
-      </div>
-    </>
+        </div>
+        <Link className="btn solid lf-book" href="/request-demo" onClick={closeMenus}>
+          Book a demo <ArrowUpRight size={17} aria-hidden />
+        </Link>
+      </nav>
+    </header>
   )
 }

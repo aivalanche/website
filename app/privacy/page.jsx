@@ -20,14 +20,6 @@ export default function Privacy() {
 
       <section className="lf-page-hero">
         <div className="container">
-          <div className="meta-row">
-            <div className="cell">LEGAL · LF-LGL</div>
-            <div className="cell">DOC · PRIVACY</div>
-            <div className="cell" />
-            <div className="cell" style={{ justifyContent: 'flex-end' }}>
-              REV · 2026-Q2
-            </div>
-          </div>
           <div className="lf-eyebrow">LEGAL / PRIVACY</div>
           <h1 className="lf-h1 medium">Privacy policy.</h1>
           <p className="lf-lede">
