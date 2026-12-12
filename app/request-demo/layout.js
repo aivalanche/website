@@ -2,8 +2,7 @@ import { pageMetadata } from '../seo'
 
 export const metadata = pageMetadata({
   title: 'Book a demo',
-  description:
-    'Request a 20-minute Labflow demo for your electronics lab. Tell us what equipment you use and what you want to test.',
+  description: 'Book a 20-minute Labflow demo tailored to your lab and ask about a free 14-day trial.',
   path: '/request-demo',
 })
 

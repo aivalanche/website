@@ -16,10 +16,7 @@ export default function ImpressumPage() {
         <div className="container">
           <div className="lf-eyebrow">LEGAL / IMPRESSUM</div>
           <h1 className="lf-h1 medium">Impressum.</h1>
-          <p className="lf-lede">
-            Mandatory legal notice for our German &amp; EU audience. For all other queries, the contact page is the
-            faster route.
-          </p>
+          <p className="lf-lede">Legal information and contact details for the operator of Labflow.</p>
         </div>
       </section>
 

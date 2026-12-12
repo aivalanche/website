@@ -7,19 +7,19 @@ import BenchPreview from './BenchPreview'
 const steps = [
   {
     title: 'Connect your instruments',
-    body: 'Select the power supply, electronic load and oscilloscope on your bench. For a new instrument, upload its programming manual so Labflow can build a driver.',
+    body: 'Choose the power supply, electronic load and oscilloscope you want to use.',
     image: 'bench-22',
-    alt: 'Datasheet Studio reading a Keysight power supply manual and extracting commands',
+    alt: 'Labflow displaying the manual for a Keysight power supply',
   },
   {
     title: 'Describe the test',
-    body: 'Ask Labflow to “Plot efficiency as the load increases and measure output ripple.” It writes the test in Python and builds a control panel for all three instruments.',
+    body: 'Ask Labflow to “Plot efficiency as the load increases and measure output ripple.”',
     image: 'bench-54',
-    alt: 'Labflow turning a chat request into Python for a converter test',
+    alt: 'Labflow preparing a converter test from a chat request',
   },
   {
     title: 'Run it and review the results',
-    body: 'Start the test and watch the plots update. Check the readings against your limits, export the results and save the test to run again from the Test Bench.',
+    body: 'Watch the plots update as the test runs. Export the results and save the test for the next board.',
     image: 'bench-69',
     alt: 'Converter test results with efficiency curves, ripple measurements and six passing checks',
   },

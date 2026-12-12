@@ -5,8 +5,7 @@ import ReactMarkdown from 'react-markdown'
 
 export const metadata = {
   title: 'Privacy Policy | Labflow',
-  description:
-    'Privacy policy for Labflow — how we handle operator data, run logs, signed reports, and SCPI command audit trails.',
+  description: 'How Labflow collects, uses and protects your personal information.',
   keywords: ['privacy policy labflow', 'gdpr lab automation', 'instrument data retention'],
   alternates: { canonical: '/privacy' },
   robots: { index: true, follow: true },
@@ -22,10 +21,7 @@ export default function Privacy() {
         <div className="container">
           <div className="lf-eyebrow">LEGAL / PRIVACY</div>
           <h1 className="lf-h1 medium">Privacy policy.</h1>
-          <p className="lf-lede">
-            What we collect, why we keep it, and how long it sticks around — including the run transcripts and signed
-            manifests that make Labflow runs reproducible.
-          </p>
+          <p className="lf-lede">How we collect, use and protect your personal information.</p>
         </div>
       </section>
 

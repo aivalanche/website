@@ -7,7 +7,7 @@ const siteUrl = 'https://www.aivalanche.de'
 
 export const metadata = {
   title: 'Sitemap | Labflow',
-  description: 'Index of every public Labflow page — product, OpenClaw integration, demo request, legal documents.',
+  description: 'Find the Labflow homepage, demo booking form and legal information.',
   alternates: {
     canonical: '/sitemap',
   },
@@ -37,8 +37,7 @@ function RouteList({ routes }) {
 
 export default function SitemapPage() {
   const legalPaths = new Set(['/privacy', '/terms', '/impressum'])
-  const nonListingPaths = new Set(['/sitemap'])
-  const mainRoutes = seoRoutes.filter((route) => !legalPaths.has(route.path) && !nonListingPaths.has(route.path))
+  const mainRoutes = seoRoutes.filter((route) => !legalPaths.has(route.path))
   const legalRoutes = seoRoutes.filter((route) => legalPaths.has(route.path))
 
   return (

@@ -1,13 +1,11 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowRight, Plus } from 'lucide-react'
 import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 import Footer from '@/components/footer/Footer'
-import WaitlistEmailForm from '@/components/labflow/WaitlistEmailForm'
 import ScopeExample from '@/components/labflow/ScopeExample'
 import Walkthrough from '@/components/labflow/Walkthrough'
 import DemoButton from '@/components/labflow/DemoButton'
 import { faqSchema } from './faq-schema'
-import { productSchema } from './product-schema'
 
 const brands = [
   ['keysight', 'Keysight Technologies', 136],
@@ -22,7 +20,6 @@ export default function HomePage() {
   return (
     <div className="lf-root">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <SecondaryNavbar />
 
       <section className="lf-hero">
@@ -49,8 +46,8 @@ export default function HomePage() {
               writes the report.
             </p>
             <div className="lf-actions">
-              <Link className="btn orange" href="#early-access">
-                Get early access <ArrowRight size={19} aria-hidden />
+              <Link className="btn orange" href="/request-demo">
+                Book a demo <ArrowRight size={19} aria-hidden />
               </Link>
               <DemoButton />
             </div>
@@ -61,9 +58,7 @@ export default function HomePage() {
 
       <section className="lf-compatibility" aria-label="Instrument brands">
         <div className="container">
-          <Link href="/instruments">
-            Works with <ArrowUpRight size={15} aria-hidden />
-          </Link>
+          <span>Works with</span>
           <div className="lf-brands">
             {brands.map(([file, label, width]) => (
               <img key={file} src={`/images/vendors/${file}.svg`} alt={label} width={width} />
@@ -79,9 +74,6 @@ export default function HomePage() {
           <div>
             <div className="lf-eyebrow">FAQ</div>
             <h2 className="lf-section-title">Common questions</h2>
-            <Link href="/contact">
-              Ask the team <ArrowUpRight size={17} aria-hidden />
-            </Link>
           </div>
           <div>
             {faqSchema.mainEntity.map(({ name, acceptedAnswer }) => (
@@ -93,17 +85,6 @@ export default function HomePage() {
               </details>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="lf-access" id="early-access">
-        <div className="container">
-          <div>
-            <div className="lf-eyebrow">Early access</div>
-            <h2 className="lf-section-title">Try Labflow on your bench.</h2>
-            <p>Join the waitlist and we’ll email you when a spot opens up.</p>
-          </div>
-          <WaitlistEmailForm />
         </div>
       </section>
 

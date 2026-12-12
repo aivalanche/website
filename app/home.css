@@ -229,18 +229,12 @@ html:has(.lf-demo[open]) {
   gap: clamp(28px, 5vw, 80px);
   min-height: 128px;
 }
-.lf-compatibility a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.lf-compatibility span {
   color: var(--ink-2);
   font: 500 12px var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-.lf-compatibility a:hover {
-  color: var(--ink);
 }
 .lf-brands {
   display: flex;
@@ -263,8 +257,7 @@ html:has(.lf-demo[open]) {
 
 /* Product steps and questions */
 .lf-walkthrough,
-.lf-faq,
-.lf-access {
+.lf-faq {
   padding-block: clamp(68px, 7vw, 108px);
 }
 .lf-walkthrough .lf-lede {
@@ -313,8 +306,7 @@ html:has(.lf-demo[open]) {
   color: #ca3a02;
 }
 .lf-steps p,
-.lf-faq p,
-.lf-access p {
+.lf-faq p {
   color: var(--ink-2);
   font-size: 17px;
   line-height: 1.6;
@@ -325,19 +317,10 @@ html:has(.lf-demo[open]) {
 .lf-faq {
   border-top: 1px solid var(--line);
 }
-.lf-faq .container,
-.lf-access .container {
+.lf-faq .container {
   display: grid;
   grid-template-columns: 36% 1fr;
   gap: 6%;
-}
-.lf-faq a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  border-bottom: 1px solid var(--orange);
-  font-weight: 600;
 }
 .lf-faq summary {
   font-weight: 500;
@@ -357,59 +340,6 @@ html:has(.lf-demo[open]) {
 .lf-faq summary:hover,
 .lf-steps button[aria-expanded='false']:hover {
   color: #a83000;
-}
-.lf-access {
-  background: var(--ink);
-  color: #fff;
-}
-.lf-access .container {
-  grid-template-columns: 1fr minmax(410px, 41%);
-  align-items: center;
-}
-.lf-access .lf-eyebrow {
-  color: #f9f9f6;
-}
-.lf-access .lf-section-title {
-  margin-bottom: 16px;
-  font-size: clamp(34px, 3.55vw, 52px);
-}
-.lf-access p {
-  color: #cecec8;
-}
-.lf-signup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.lf-signup input {
-  flex: 1;
-  border: 1px solid #77776e;
-  border-radius: 6px;
-  background: transparent;
-  padding: 0 16px;
-  min-width: 0;
-  height: 52px;
-  font-size: 16px;
-}
-.lf-signup input::placeholder {
-  color: #b8b8b0;
-}
-.lf-signup .btn {
-  min-height: 52px;
-}
-.lf-signup p {
-  width: 100%;
-  font-size: 15px;
-}
-.lf-signup a {
-  text-decoration: underline;
-}
-.lf-access .lf-confirmed {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #fff;
 }
 
 @media (max-width: 1100px) {
@@ -448,13 +378,6 @@ html:has(.lf-demo[open]) {
   }
   .lf-command > svg:last-child {
     margin: 0;
-  }
-  .lf-access .container {
-    grid-template-columns: 1fr 1fr;
-    gap: 4%;
-  }
-  .lf-signup input {
-    flex-basis: 100%;
   }
 }
 @media (max-width: 820px) {
@@ -510,8 +433,7 @@ html:has(.lf-demo[open]) {
     object-fit: contain;
   }
   .lf-tour,
-  .lf-faq .container,
-  .lf-access .container {
+  .lf-faq .container {
     grid-template-columns: 1fr;
     gap: 32px;
   }
@@ -525,9 +447,6 @@ html:has(.lf-demo[open]) {
   .lf-steps p,
   .lf-faq p {
     font-size: 16px;
-  }
-  .lf-signup input {
-    flex-basis: auto;
   }
 }
 @media (max-width: 540px) {
@@ -552,13 +471,8 @@ html:has(.lf-demo[open]) {
     max-height: 23px;
   }
   .lf-walkthrough,
-  .lf-faq,
-  .lf-access {
+  .lf-faq {
     padding-block: 52px;
-  }
-  .lf-signup input,
-  .lf-signup .btn {
-    flex-basis: 100%;
   }
 }
 @media (max-width: 370px) {

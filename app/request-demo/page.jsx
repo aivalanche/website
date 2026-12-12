@@ -45,19 +45,20 @@ export default function RequestDemo() {
 
   return (
     <div className="lf-root">
-      <SecondaryNavbar />
+      <SecondaryNavbar demoHref="#demo-form" />
 
       <section className="lf-page-hero">
         <div className="lf-feature lf-booking container">
           <div>
             <div className="lf-eyebrow">20-minute walkthrough</div>
             <h1 className="lf-h1">Book a demo.</h1>
-            <p className="lf-lede">
-              Tell us what you want to measure. We’ll contact you to schedule a demo using an example from your lab.
+            <p className="lf-lede">Tell us what you want to measure. We’ll show you how to run that test in Labflow.</p>
+            <p className="lf-trial">
+              Ask us about a <strong>free 14-day trial</strong>.
             </p>
             <img src="/images/oscilloscope.webp" width="370" height="247" alt="" />
           </div>
-          <form onSubmit={handleSubmit} className="lf-form">
+          <form id="demo-form" onSubmit={handleSubmit} className="lf-form">
             <div className="lf-form-row">
               <div className="lf-field">
                 <label htmlFor="username">Your name</label>
@@ -144,7 +145,7 @@ export default function RequestDemo() {
         </div>
       </section>
 
-      <Footer />
+      <Footer demoHref="#demo-form" />
     </div>
   )
 }

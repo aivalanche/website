@@ -13,6 +13,17 @@ const nextConfig = {
   swcMinify: true,
   compress: true,
   poweredByHeader: false, // Remove the X-Powered-By header for security
+  async redirects() {
+    return [
+      { source: '/pricing', destination: '/request-demo', permanent: false },
+      { source: '/contact', destination: '/request-demo', permanent: false },
+      ...['/product', '/instruments', '/agents', '/protocols', '/docs', '/changelog', '/openclaw'].map((source) => ({
+        source,
+        destination: '/',
+        permanent: false,
+      })),
+    ]
+  },
   headers: async () => {
     return [
       {
