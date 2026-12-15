@@ -18,7 +18,7 @@ export const seoRoutes = [
   {
     path: '/request-evaluation',
     title: 'Request an evaluation',
-    description: 'Request a free two-week Tree-Eqs evaluation for your company.',
+    description: 'Request a free two-week Labflow evaluation for your company.',
     changeFrequency: 'monthly',
     priority: 0.8,
   },
@@ -32,7 +32,7 @@ export const seoRoutes = [
   {
     path: '/terms',
     title: 'Terms of service',
-    description: 'Terms for using Tree-Eqs.',
+    description: 'Terms for using Labflow.',
     changeFrequency: 'yearly',
     priority: 0.3,
   },

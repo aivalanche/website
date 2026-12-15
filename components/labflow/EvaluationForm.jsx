@@ -193,10 +193,10 @@ export default function EvaluationForm() {
       <div className="lf-notice">
         <h2>Mandatory one-hour live demo session</h2>
         <p>
-          Before activating your Tree-Eqs evaluation, we require a one-hour live demo with our team. During this
-          session, we will introduce the main functionalities, understand your laboratory environment, help configure
-          your first test environment and explain how to get the most out of the evaluation. The session is included
-          free of charge.
+          Before activating your Labflow evaluation, we require a one-hour live demo with our team. During this session,
+          we will introduce the main functionalities, understand your laboratory environment, help configure your first
+          test environment and explain how to get the most out of the evaluation. The session is included free of
+          charge.
         </p>
       </div>
 
@@ -246,7 +246,7 @@ export default function EvaluationForm() {
 
       <div className="lf-form-actions" aria-live="polite">
         <button type="submit" disabled={sending} className="lf-submit">
-          {sending ? 'Sending…' : 'Request Tree-Eqs Evaluation'}
+          {sending ? 'Sending…' : 'Request Labflow Evaluation'}
         </button>
         {submitError && <span className="lf-form-msg err">{submitError}</span>}
       </div>

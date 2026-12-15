@@ -3,7 +3,7 @@ import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 
 export const metadata = {
   title: 'Terms of Service',
-  description: 'Terms and conditions governing the use of Tree-Eqs products and services.',
+  description: 'Terms and conditions governing the use of Labflow products and services.',
   alternates: { canonical: '/terms' },
 }
 
@@ -17,7 +17,7 @@ export default function TermsPage() {
           <div className="lf-eyebrow">LEGAL / TERMS</div>
           <h1 className="lf-h1 medium">Terms of service.</h1>
           <p className="lf-lede">
-            The rules of engagement for the Tree-Eqs platform — what we promise, what we expect, and what happens at the
+            The rules of engagement for the Labflow platform — what we promise, what we expect, and what happens at the
             edges. Plain English.
           </p>
         </div>
@@ -27,13 +27,13 @@ export default function TermsPage() {
         <div className="container">
           <div className="lf-prose">
             <p>
-              These terms govern the use of Tree-Eqs products, web properties and connected services. By using the
-              platform you agree to comply with applicable laws and to operate the platform responsibly — particularly
-              when controlling laboratory equipment.
+              These terms govern the use of Labflow, a product of Tree-Eqs, our web properties and connected services.
+              By using the platform you agree to comply with applicable laws and to operate the platform responsibly —
+              particularly when controlling laboratory equipment.
             </p>
             <h2>Acceptable use</h2>
             <p>
-              You retain full control of and responsibility for the instruments connected to Tree-Eqs. Operators are
+              You retain full control of and responsibility for the instruments connected to Labflow. Operators are
               expected to keep safety policies, compliance limits and dual-sign rules enabled for production benches.
             </p>
             <h2>Data &amp; logs</h2>
@@ -50,7 +50,7 @@ export default function TermsPage() {
             </p>
             <h2>Liability</h2>
             <p>
-              Tree-Eqs is provided on an &quot;as is&quot; basis during beta. We are not liable for indirect or
+              Labflow is provided on an &quot;as is&quot; basis during beta. We are not liable for indirect or
               consequential damages arising from instrument operation; the operator remains the responsible party for
               equipment safety at all times.
             </p>

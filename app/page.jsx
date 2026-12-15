@@ -42,7 +42,7 @@ export default function HomePage() {
               instruments<span>.</span>
             </h1>
             <p>
-              Describe your experiment in plain English. Tree-Eqs runs the test on your instruments, plots the data, and
+              Describe your experiment in plain English. Labflow runs the test on your instruments, plots the data, and
               writes the report.
             </p>
             <div className="lf-actions">

@@ -11,7 +11,7 @@ const siteUrl = 'https://www.tree-eqs.com'
 const siteName = 'Tree-Eqs'
 const defaultTitle = 'Tree-Eqs — AI for electronic test and measurement'
 const defaultDescription =
-  'Describe a test in plain English. Tree-Eqs controls your lab instruments, runs measurements, plots results and writes a report.'
+  'Describe a test in plain English. Labflow by Tree-Eqs controls your lab instruments, runs measurements, plots results and writes a report.'
 const defaultOgImage = '/images/tree-eqs-share.png'
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
@@ -36,7 +36,7 @@ export const metadata = {
     template: '%s · Tree-Eqs',
   },
   description: defaultDescription,
-  keywords: ['Tree-Eqs', 'electronic test and measurement', 'lab automation', 'instrument control software'],
+  keywords: ['Tree-Eqs', 'Labflow', 'electronic test and measurement', 'lab automation', 'instrument control software'],
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: '/',
@@ -149,7 +149,7 @@ export default function RootLayout({ children }) {
       {
         '@type': 'SoftwareApplication',
         '@id': softwareId,
-        name: siteName,
+        name: 'Labflow',
         applicationCategory: 'EngineeringApplication',
         applicationSubCategory: 'Laboratory automation',
         operatingSystem: 'Linux, macOS, Windows',

@@ -53,9 +53,7 @@ export default function RequestDemo() {
           <div>
             <div className="lf-eyebrow">20-minute walkthrough</div>
             <h1 className="lf-h1">Book a demo.</h1>
-            <p className="lf-lede">
-              Tell us what you want to measure. We’ll show you how to run that test in Tree-Eqs.
-            </p>
+            <p className="lf-lede">Tell us what you want to measure. We’ll show you how to run that test in Labflow.</p>
             <p className="lf-trial">
               Want to try it yourself? <Link href="/request-evaluation">Request a free two-week evaluation</Link>.
             </p>

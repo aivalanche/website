@@ -5,7 +5,7 @@ import { pageMetadata } from '../seo'
 
 export const metadata = pageMetadata({
   title: 'Request an evaluation',
-  description: 'Request a free two-week Tree-Eqs evaluation for your company, including a one-hour live demo.',
+  description: 'Request a free two-week Labflow evaluation for your company, including a one-hour live demo.',
   path: '/request-evaluation',
 })
 
@@ -16,11 +16,9 @@ export default function RequestEvaluationPage() {
       <section className="lf-page-hero">
         <div className="lf-feature lf-booking container">
           <div>
-            <h1 className="lf-h1">
-              Request a <span className="whitespace-nowrap">Tree-Eqs</span> Evaluation
-            </h1>
+            <h1 className="lf-h1">Request a Labflow Evaluation</h1>
             <p className="lf-lede">
-              Request access to a two-week Tree-Eqs evaluation. Approved users receive a one-hour live demo session with
+              Request access to a two-week Labflow evaluation. Approved users receive a one-hour live demo session with
               the Tree-Eqs team to help get started.
             </p>
             <img src="/images/oscilloscope.webp" width="370" height="247" alt="" />

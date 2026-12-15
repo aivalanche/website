@@ -9,13 +9,13 @@ const steps = [
     title: 'Connect your instruments',
     body: 'Choose the power supply, electronic load and oscilloscope you want to use.',
     image: 'bench-22',
-    alt: 'Tree-Eqs displaying the manual for a Keysight power supply',
+    alt: 'Labflow displaying the manual for a Keysight power supply',
   },
   {
     title: 'Describe the test',
-    body: 'Ask Tree-Eqs to “Plot efficiency as the load increases and measure output ripple.”',
+    body: 'Ask Labflow to “Plot efficiency as the load increases and measure output ripple.”',
     image: 'bench-54',
-    alt: 'Tree-Eqs preparing a converter test from a chat request',
+    alt: 'Labflow preparing a converter test from a chat request',
   },
   {
     title: 'Run it and review the results',
@@ -41,7 +41,7 @@ export default function Walkthrough() {
       <div className="container">
         <div className="lf-eyebrow">How it works</div>
         <h2 className="lf-section-title">One test, three instruments.</h2>
-        <p className="lf-lede">Here’s how you’d test the efficiency of a power converter with Tree-Eqs.</p>
+        <p className="lf-lede">Here’s how you’d test the efficiency of a power converter with Labflow.</p>
         <div className="lf-tour">
           <div className="lf-steps">
             {steps.map(({ title, body }, i) => (
