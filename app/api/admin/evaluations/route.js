@@ -19,7 +19,9 @@ const ACTIVATION_ERRORS = {
   demo_required: 'The live demo must be completed first.',
   trial_completed: 'This evaluation has already ended.',
 }
-const RESENDABLE = ['received', 'repeat', 'approved', 'joined', 'ready', 'rejected']
+// The access email is not here: it contains a private link that we do not store.
+const RESENDABLE = ['received', 'repeat', 'approved', 'joined', 'rejected']
+const TRIAL_LINK = /^https:\/\/[^\s/]+\/i\/[a-f0-9]{32}$/
 
 export async function POST(request) {
   if (!isAuthed()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -31,6 +33,20 @@ export async function POST(request) {
 
   if (action === 'resend' && RESENDABLE.includes(body.template)) {
     const sent = await emailApplicant(id, body.template)
+    return NextResponse.json({ sent: sent ? 1 : 0, failed: sent ? 0 : 1 })
+  }
+  if (action === 'sendLink') {
+    const link = typeof body.link === 'string' ? body.link.trim() : ''
+    if (!TRIAL_LINK.test(link)) {
+      return NextResponse.json({ error: 'Paste the complete private link from the trial dashboard.' }, { status: 400 })
+    }
+    const person = await convex()
+      .query(api.evaluations.recipient, { secret, id })
+      .catch(() => null)
+    if (!person?.trial?.demoCompletedAt) {
+      return NextResponse.json({ error: 'The live demo must be completed first.' }, { status: 409 })
+    }
+    const sent = await emailApplicant(id, 'access', { link })
     return NextResponse.json({ sent: sent ? 1 : 0, failed: sent ? 0 : 1 })
   }
   if (!Object.hasOwn(actions, action)) return NextResponse.json({ error: 'Unknown action' }, { status: 400 })

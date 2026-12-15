@@ -73,7 +73,7 @@ export default defineSchema({
     sentBy: v.optional(v.string()),
   }).index('by_sentAt', ['sentAt']),
 
-  // --- LabFlow evaluations (/request-evaluation) ---
+  // --- Evaluations (/request-evaluation) ---
   // Read and written only through convex/evaluations.ts, which requires
   // EVALUATION_SECRET because these rows hold personal data.
   evaluationCompanies: defineTable({
@@ -132,6 +132,5 @@ export default defineSchema({
     .index('by_createdAt', ['createdAt'])
     .index('by_email', ['email', 'createdAt'])
     .index('by_ip', ['ipHash', 'createdAt'])
-    .index('by_company', ['companyId'])
-    .index('by_trial', ['trialId']),
+    .index('by_company', ['companyId']),
 })

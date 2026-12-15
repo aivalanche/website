@@ -312,11 +312,6 @@ export const completeDemo = mutation({
     const trial = await getApprovedTrial(ctx, id)
     if (trial.demoCompletedAt) throw new ConvexError('The demo is already completed.')
     await ctx.db.patch(trial._id, { demoCompletedAt: Date.now() })
-    const attached = await ctx.db
-      .query('evaluationRegistrations')
-      .withIndex('by_trial', (q) => q.eq('trialId', trial._id))
-      .collect()
-    return { notify: attached.map((registration) => registration._id), template: 'ready' }
   },
 })
 
@@ -330,8 +325,8 @@ export const setCommercial = mutation({
 })
 
 /**
- * Called on activation. The first one starts the two weeks for the whole
- * evaluation; later ones, from anyone attached to it, return the same dates.
+ * Records that the app was first opened. This starts the two weeks for the
+ * whole evaluation; calling it again returns the same dates.
  */
 export const activate = mutation({
   args: { secret: v.string(), id: v.string() },

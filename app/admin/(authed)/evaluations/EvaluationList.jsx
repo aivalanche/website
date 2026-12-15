@@ -21,7 +21,7 @@ const EMAILS = {
   repeat: 'Confirmation (earlier evaluation)',
   approved: 'Approval and demo invitation',
   joined: 'Added to existing evaluation',
-  ready: 'Evaluation ready',
+  access: 'Private trial link',
   rejected: 'Rejection',
 }
 const COUNTRY_NAMES = Object.fromEntries(countries)
@@ -102,7 +102,6 @@ function Evaluation({ registration: r }) {
     ['Company size', company?.size || 'Not given'],
     ['Requested', formatDate(r.createdAt)],
     ['Marketing emails', r.consent.marketingOptInAt ? 'Opted in' : 'No'],
-    ['Evaluation ID', r._id],
     trial && ['Licenses', trial.licenses],
     trial?.demoAt && ['Demo', formatDate(trial.demoAt)],
     trial?.demoCompletedAt && ['Demo completed', formatDate(trial.demoCompletedAt)],
@@ -159,7 +158,7 @@ function Evaluation({ registration: r }) {
       )}
 
       <div className="lf-evaluation-actions" aria-live="polite">
-        {lastEmail && (
+        {lastEmail && lastEmail.template !== 'access' && (
           <button
             type="button"
             className="btn"
@@ -225,6 +224,7 @@ function DecisionActions({ r, busy, run }) {
 
 function ProgressActions({ r, busy, run }) {
   const [demoAt, setDemoAt] = useState('')
+  const [link, setLink] = useState('')
   const isCommercial = r.status === 'commercial'
 
   return (
@@ -252,9 +252,30 @@ function ProgressActions({ r, busy, run }) {
           </button>
         </>
       )}
+      {['demo_completed', 'trial_active'].includes(r.status) && (
+        <>
+          <label>
+            Private link from the trial dashboard
+            <input
+              className="lf-input"
+              type="url"
+              value={link}
+              placeholder="https://…/i/…"
+              onChange={(event) => setLink(event.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className="btn solid"
+            disabled={busy || !link}
+            onClick={() => run({ action: 'sendLink', link })}>
+            Email private link
+          </button>
+        </>
+      )}
       {r.status === 'demo_completed' && (
-        <button type="button" className="btn solid" disabled={busy} onClick={() => run({ action: 'activate' })}>
-          Start two-week trial now
+        <button type="button" className="btn" disabled={busy} onClick={() => run({ action: 'activate' })}>
+          Record trial start
         </button>
       )}
       <button

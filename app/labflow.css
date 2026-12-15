@@ -347,9 +347,9 @@
 }
 .lf-root .lf-prose ul,
 .lf-root .lf-prose ol {
-  list-style: disc;
   margin: 0 0 18px;
   padding-left: 22px;
+  list-style: disc;
 }
 .lf-root .lf-prose li {
   margin-bottom: 6px;
@@ -639,6 +639,9 @@
 }
 .lf-evaluation .lf-notice p {
   font-size: 15px;
+}
+.lf-evaluation .lf-notice p + p {
+  margin-top: 8px;
 }
 .lf-root .lf-evaluation .lf-check {
   display: flex;

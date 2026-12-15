@@ -41,6 +41,13 @@ export default function TermsPage() {
               Your chats, tests and results are stored on your own computer, and you are responsible for backing them
               up. The <a href="/privacy">privacy policy</a> explains what we process.
             </p>
+            <h2>Free evaluations</h2>
+            <p>
+              Each company can have one free two-week evaluation after we approve its request. A one-hour live demo with
+              our team comes first. The two weeks start when the app is first opened from the private link we send you,
+              and everyone from your company shares the same dates. Further evaluations and licenses need our approval.
+              Private links are for the person we send them to.
+            </p>
             <h2>Liability</h2>
             <p>
               Tree-Eqs is provided on an &quot;as is&quot; basis during beta. We are not liable for indirect or

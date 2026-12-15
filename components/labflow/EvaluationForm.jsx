@@ -193,18 +193,20 @@ export default function EvaluationForm() {
       <div className="lf-notice">
         <h2>Mandatory one-hour live demo session</h2>
         <p>
-          Before activating your LabFlow evaluation, we require a one-hour live demo with our team. During this session,
-          we will introduce the main functionalities, understand your laboratory environment, help configure your first
-          test environment and explain how to get the most out of the evaluation. The session is included free of
-          charge.
+          Before activating your Tree-Eqs evaluation, we require a one-hour live demo with our team. During this
+          session, we will introduce the main functionalities, understand your laboratory environment, help configure
+          your first test environment and explain how to get the most out of the evaluation. The session is included
+          free of charge.
         </p>
       </div>
 
       <fieldset>
         <legend>Terms and privacy</legend>
         <div className="lf-notice">
-          <h2>What LabFlow records</h2>
-          <p>{TELEMETRY_NOTICE}</p>
+          <h2>What the app records</h2>
+          {TELEMETRY_NOTICE.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
         <div className="lf-field">
           <label className="lf-check">
@@ -235,7 +237,7 @@ export default function EvaluationForm() {
         <label className="lf-check">
           <input type="checkbox" name="marketingOptIn" value="yes" />
           <span>
-            Send me LabFlow news and offers by email. <span className="lf-optional">(optional)</span>
+            Send me Tree-Eqs news and offers by email. <span className="lf-optional">(optional)</span>
           </span>
         </label>
       </fieldset>
@@ -244,7 +246,7 @@ export default function EvaluationForm() {
 
       <div className="lf-form-actions" aria-live="polite">
         <button type="submit" disabled={sending} className="lf-submit">
-          {sending ? 'Sending…' : 'Request LabFlow Evaluation'}
+          {sending ? 'Sending…' : 'Request Tree-Eqs Evaluation'}
         </button>
         {submitError && <span className="lf-form-msg err">{submitError}</span>}
       </div>

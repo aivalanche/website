@@ -32,6 +32,24 @@ We store your name, company, phone number, email address and message, and use th
 
 We need the required fields to handle your request. You do not have to provide them, but then we cannot arrange a demo.
 
+## When you request an evaluation
+
+We store the details you enter about yourself and your company, when you accepted the terms, and whether you want news by email. We compare your company's name, website, country and email domain with earlier requests, because each company gets one free evaluation. A member of our team decides on every request. To prevent abuse, we also store a scrambled code made from your IP address.
+
+The legal basis is Art. 6(1)(b) GDPR, and our legitimate interest in offering one free evaluation per company (Art. 6(1)(f) GDPR). We send news only with your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time.
+
+## When you use the evaluation version of the app
+
+While the app is running, it checks in with our server about once a minute. We record:
+
+- when it was first started and last seen
+- when it last sent a request to the AI, and how many requests it has sent
+- a scrambled code that identifies the installation
+
+We use this to run and limit the evaluation (Art. 6(1)(b) GDPR).
+
+When you ask the app to do something, it sends your request and the material needed to answer it, such as instrument manuals, test code and measurements, through our server to Anthropic in the USA. Anthropic's AI creates the answer. We pass the content on without storing it. Your chats, tests and results are stored on your own computer.
+
 ## When you join our waiting list or write to us
 
 If you join the waiting list, we store your email address to tell you when you can get access. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time.
@@ -42,6 +60,7 @@ If you send us an email, we use it to answer you.
 
 - **Amazon Web Services** hosts the website and our mailboxes and sends our emails, in Germany, Ireland and the USA.
 - **Convex** runs the database that holds form entries and visitor statistics, in the USA.
+- **Anthropic** answers AI requests from the evaluation version of the app, in the USA.
 - **Google** delivers some of our team's email, including notifications about new requests.
 
 Some of this data is processed in the United States. Such transfers rely on the European Commission's adequacy decision for companies certified under the EU-U.S. Data Privacy Framework, or on the EU's standard contractual clauses.
