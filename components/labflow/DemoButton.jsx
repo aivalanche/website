@@ -41,9 +41,9 @@ export default function DemoButton() {
               controls
               playsInline
               muted
-              src="/images/labflow-demo.mp4"
+              src="/images/tree-eqs-demo.mp4"
               aria-label="Tree-Eqs creates and runs a converter test using three instruments">
-              <track kind="captions" src="/images/labflow-demo.vtt" srcLang="en" label="English" />
+              <track kind="captions" src="/images/tree-eqs-demo.vtt" srcLang="en" label="English" />
             </video>
           )}
         </div>

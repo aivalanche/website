@@ -347,6 +347,7 @@
 }
 .lf-root .lf-prose ul,
 .lf-root .lf-prose ol {
+  list-style: disc;
   margin: 0 0 18px;
   padding-left: 22px;
 }

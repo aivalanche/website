@@ -1,6 +1,6 @@
 # Labflow site artwork
 
-The Tree-Eqs logo is the supplied artwork, cropped, with its letters converted to outlines so it looks the same without Arial installed. Run `npm run icons` after changing `tree-eqs-icon.svg`. The walkthrough uses `demo/labflow-showcase/labflow-showcase.mp4` from the app project. The four previews are stills from the same film at 22, 54, 69 and 87 seconds.
+The Tree-Eqs logo is the supplied artwork, cropped, with its letters converted to outlines so it looks the same without Arial installed. Run `npm run icons` after changing `tree-eqs-icon.svg`. The walkthrough film is `demo/labflow-showcase` from the app project, rendered with the Tree-Eqs name and logo. The app project itself still has the Labflow version. The four previews are stills from the same film at 22, 54, 69 and 87 seconds.
 
 ## Oscilloscope illustration
 

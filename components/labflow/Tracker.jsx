@@ -2,19 +2,12 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 
-// Reuse the same anonymous session id across pages within a tab session.
+// Links the pages of one visit. Kept in memory only: saving it on the visitor's
+// device would need their consent, and the privacy policy says we don't.
+let visitId
 function sessionId() {
-  if (typeof window === 'undefined') return 'ssr'
-  try {
-    let id = sessionStorage.getItem('lf_sid')
-    if (!id) {
-      id = (crypto.randomUUID && crypto.randomUUID()) || Math.random().toString(36).slice(2)
-      sessionStorage.setItem('lf_sid', id)
-    }
-    return id
-  } catch {
-    return 'anon'
-  }
+  visitId ||= (crypto.randomUUID && crypto.randomUUID()) || Math.random().toString(36).slice(2)
+  return visitId
 }
 
 function shouldSkip(path) {

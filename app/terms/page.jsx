@@ -38,9 +38,8 @@ export default function TermsPage() {
             </p>
             <h2>Data &amp; logs</h2>
             <p>
-              We retain run transcripts, samples and signed report manifests for the duration of your subscription so
-              the platform can deliver its reproducibility guarantees. See the <a href="/privacy">privacy policy</a> for
-              full details.
+              Your chats, tests and results are stored on your own computer, and you are responsible for backing them
+              up. The <a href="/privacy">privacy policy</a> explains what we process.
             </p>
             <h2>Liability</h2>
             <p>
