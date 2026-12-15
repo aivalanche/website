@@ -3,8 +3,8 @@ export const FooterData = {
   logo: '/images/logo_svg_black.svg',
   logoDark: '/images/logo_svg_white.svg',
   footerText: 'Turpis tortor nunc sed amet et faucibus vitae morbi congue sed id mauris.',
-  copyright: `${new Date().getFullYear()} aivalanche. All Rights Reserved`,
-  email: 'support@aivalanche.de',
+  copyright: `${new Date().getFullYear()} Tree-Eqs. All Rights Reserved`,
+  email: 'support@tree-eqs.com',
   phone: '+49 173 5338322',
   expolre: [
     {
@@ -27,7 +27,6 @@ export const FooterData = {
       name: 'Contact Us',
       link: '/home-2',
     },
-
   ],
   resources: [
     {
@@ -83,6 +82,5 @@ export const FooterData = {
       name: <LinkedIn />,
       link: '#',
     },
-
   ],
 }

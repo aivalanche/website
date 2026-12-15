@@ -3,7 +3,7 @@ import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 import { seoRoutes } from '@/utils/seoRoutes'
 import Link from 'next/link'
 
-const siteUrl = 'https://www.aivalanche.de'
+const siteUrl = 'https://www.tree-eqs.com'
 
 export const metadata = {
   title: 'Sitemap | Labflow',

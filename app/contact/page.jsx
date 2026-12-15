@@ -13,7 +13,7 @@ export const metadata = {
   openGraph: {
     title: 'Contact | Labflow',
     description: 'Ask the Labflow team about your test setup.',
-    url: 'https://www.aivalanche.de/contact',
+    url: 'https://www.tree-eqs.com/contact',
     type: 'website',
   },
 }
@@ -40,10 +40,10 @@ export default function ContactPage() {
                 Walkthroughs, pilots, and procurement questions.
               </p>
               <a
-                href="mailto:support@aivalanche.de"
+                href="mailto:support@tree-eqs.com"
                 className="mono upp"
                 style={{ color: 'var(--orange)', fontSize: 12, letterSpacing: '.1em' }}>
-                support@aivalanche.de →
+                support@tree-eqs.com →
               </a>
             </div>
             <div>
@@ -52,10 +52,10 @@ export default function ContactPage() {
                 New instrument requests, SCPI quirks, integrations.
               </p>
               <a
-                href="mailto:support@aivalanche.de"
+                href="mailto:support@tree-eqs.com"
                 className="mono upp"
                 style={{ color: 'var(--orange)', fontSize: 12, letterSpacing: '.1em' }}>
-                support@aivalanche.de →
+                support@tree-eqs.com →
               </a>
             </div>
             <div>
@@ -80,21 +80,21 @@ export default function ContactPage() {
                   <h3>Direct email</h3>
                   <p>Hits the engineering inbox.</p>
                 </div>
-                <a href="mailto:support@aivalanche.de">support@aivalanche.de</a>
+                <a href="mailto:support@tree-eqs.com">support@tree-eqs.com</a>
               </li>
               <li>
                 <div>
                   <h3>Operations &amp; security</h3>
                   <p>SOC-2, data residency, deployment.</p>
                 </div>
-                <a href="mailto:support@aivalanche.de">support@aivalanche.de</a>
+                <a href="mailto:support@tree-eqs.com">support@tree-eqs.com</a>
               </li>
               <li>
                 <div>
                   <h3>Press &amp; partnerships</h3>
                   <p>Vendor integrations, lab partnerships.</p>
                 </div>
-                <a href="mailto:support@aivalanche.de">support@aivalanche.de</a>
+                <a href="mailto:support@tree-eqs.com">support@tree-eqs.com</a>
               </li>
             </ul>
           </div>

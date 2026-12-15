@@ -138,7 +138,7 @@ export default function RequestDemo() {
                 <span className="lf-form-msg warn">We received your request. The team will follow up by email.</span>
               )}
               {status === 'error' && (
-                <span className="lf-form-msg err">Couldn&apos;t submit. Try again or email support@aivalanche.de.</span>
+                <span className="lf-form-msg err">Couldn&apos;t submit. Try again or email support@tree-eqs.com.</span>
               )}
             </div>
           </form>

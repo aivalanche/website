@@ -1,5 +1,5 @@
 # Labflow — AI agent for electronic test & measurement
-# https://www.aivalanche.de
+# https://www.tree-eqs.com
 
 User-agent: *
 Allow: /
@@ -63,4 +63,4 @@ User-agent: cohere-ai
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.aivalanche.de/sitemap.xml
+Sitemap: https://www.tree-eqs.com/sitemap.xml

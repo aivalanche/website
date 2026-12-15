@@ -7,7 +7,7 @@ import '@/scss/theme.scss'
 import './labflow.css'
 import './home.css'
 
-const siteUrl = 'https://www.aivalanche.de'
+const siteUrl = 'https://www.tree-eqs.com'
 const siteName = 'Labflow'
 const defaultTitle = 'Labflow — AI for electronic test and measurement'
 const defaultDescription =
@@ -130,7 +130,7 @@ export default function RootLayout({ children }) {
           {
             '@type': 'ContactPoint',
             contactType: 'sales',
-            email: 'support@aivalanche.de',
+            email: 'support@tree-eqs.com',
             availableLanguage: ['en-US'],
           },
         ],

@@ -50,8 +50,8 @@ export default function TermsPage() {
             </p>
             <h2>Contact</h2>
             <p>
-              For support or legal questions, reach us at{' '}
-              <a href="mailto:support@aivalanche.de">support@aivalanche.de</a>.
+              For support or legal questions, reach us at <a href="mailto:support@tree-eqs.com">support@tree-eqs.com</a>
+              .
             </p>
           </div>
         </div>

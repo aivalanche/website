@@ -2,7 +2,7 @@ import Footer from '@/components/footer/Footer'
 import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 import Link from 'next/link'
 
-const siteUrl = 'https://www.aivalanche.de'
+const siteUrl = 'https://www.tree-eqs.com'
 const pageUrl = `${siteUrl}/openclaw`
 
 export const metadata = {

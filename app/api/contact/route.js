@@ -138,16 +138,16 @@ export async function POST(request) {
 
           // Prepare email options
           const mailOptions = {
-            from: formatEmailAddress(fromEmail, 'AIvalanche Contact Form'),
+            from: formatEmailAddress(fromEmail, 'Labflow Contact Form'),
             to: recipient,
-            subject: `AIvalanche: Contact Form Submission from ${name}`,
+            subject: `Labflow: Contact Form Submission from ${name}`,
             text: `
 Name: ${name}
 Email: ${email}
 Message: ${message}
 
 --
-This email was sent from the contact form at www.aivalanche.de
+This email was sent from the contact form at www.tree-eqs.com
             `,
             html: `
 <!DOCTYPE html>
@@ -182,7 +182,7 @@ This email was sent from the contact form at www.aivalanche.de
       </div>
     </div>
     <div class="footer">
-      This email was sent from the contact form at www.aivalanche.de
+      This email was sent from the contact form at www.tree-eqs.com
     </div>
   </div>
 </body>

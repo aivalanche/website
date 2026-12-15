@@ -4,7 +4,7 @@
  * @returns {string} The full canonical URL
  */
 export function getCanonicalUrl(path) {
-  const baseUrl = 'https://www.aivalanche.de'
+  const baseUrl = 'https://www.tree-eqs.com'
   // Remove hash fragments as they shouldn't be in canonical URLs
   const pathWithoutHash = path.split('#')[0]
   // Remove trailing slash except for homepage

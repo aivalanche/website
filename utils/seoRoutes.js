@@ -1,4 +1,4 @@
-const baseUrl = 'https://www.aivalanche.de'
+const baseUrl = 'https://www.tree-eqs.com'
 
 export const seoRoutes = [
   {
