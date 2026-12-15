@@ -1,4 +1,4 @@
-# Labflow — AI agent for electronic test & measurement
+# Tree-Eqs — AI agent for electronic test & measurement
 # https://www.tree-eqs.com
 
 User-agent: *
@@ -18,7 +18,7 @@ User-agent: DuckDuckBot
 Allow: /
 Disallow: /api/
 
-# AI / LLM crawlers — explicitly allow so Labflow can surface in AI answers.
+# AI / LLM crawlers — explicitly allow so Tree-Eqs can surface in AI answers.
 User-agent: GPTBot
 Allow: /
 Disallow: /api/

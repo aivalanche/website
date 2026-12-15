@@ -148,15 +148,10 @@
 }
 .lf-root .lf-brand {
   display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 1.2;
-  letter-spacing: -0.057em;
 }
 .lf-root .lf-brand img {
-  width: 36px;
+  width: 165px;
+  height: auto;
 }
 .lf-nav .lf-book {
   padding: 11px 17px;
@@ -207,12 +202,8 @@
     gap: 10px;
     min-height: 70px;
   }
-  .lf-root .lf-brand {
-    gap: 7px;
-    font-size: 25px;
-  }
   .lf-root .lf-brand img {
-    width: 30px;
+    width: 138px;
   }
   .lf-nav .lf-book {
     gap: 6px;
@@ -702,8 +693,8 @@
   .lf-nav .lf-book svg {
     display: none;
   }
-  .lf-nav .lf-brand {
-    font-size: 22px;
+  .lf-root .lf-nav .lf-brand img {
+    width: 122px;
   }
   .lf-search {
     gap: 7px;

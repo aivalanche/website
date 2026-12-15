@@ -5,7 +5,7 @@ export default function EmailForm({ recipients, waitlistSize }) {
   const [mode, setMode] = useState('single')
   const [to, setTo] = useState(recipients[0]?.email || '')
   const [subject, setSubject] = useState('')
-  const [body, setBody] = useState('<p>Hi,</p>\n<p>Quick update from Labflow — </p>\n<p>— The Labflow team</p>')
+  const [body, setBody] = useState('<p>Hi,</p>\n<p>Quick update from Tree-Eqs — </p>\n<p>— The Tree-Eqs team</p>')
   const [status, setStatus] = useState(null)
   const [busy, setBusy] = useState(false)
 

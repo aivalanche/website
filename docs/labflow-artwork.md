@@ -1,6 +1,6 @@
 # Labflow site artwork
 
-The Labflow mark and icon come from the app's `brand` directory. The walkthrough uses `demo/labflow-showcase/labflow-showcase.mp4` from the app project. The four previews are stills from the same film at 22, 54, 69 and 87 seconds.
+The Tree-Eqs logo is the supplied artwork, cropped, with its letters converted to outlines so it looks the same without Arial installed. Run `npm run icons` after changing `tree-eqs-icon.svg`. The walkthrough uses `demo/labflow-showcase/labflow-showcase.mp4` from the app project. The four previews are stills from the same film at 22, 54, 69 and 87 seconds.
 
 ## Oscilloscope illustration
 

@@ -4,7 +4,7 @@ import { isAuthed } from '@/lib/admin/auth'
 import LogoutButton from './LogoutButton'
 
 export const metadata = {
-  title: 'Admin · Labflow',
+  title: 'Admin',
   robots: { index: false, follow: false },
 }
 
@@ -16,7 +16,7 @@ export default function AdminLayout({ children }) {
         <div className="row mono upp container">
           <span>
             <span className="sq" />
-            LABFLOW / ADMIN
+            TREE-EQS / ADMIN
           </span>
           <span className="grow" />
           <span>RESTRICTED · STAFF ONLY</span>
@@ -26,8 +26,8 @@ export default function AdminLayout({ children }) {
       <div className="container">
         <nav className="top">
           <Link href="/admin" className="brand">
-            <img src="/images/logo_svg_black.svg" alt="Labflow" width="32" height="35" className="mark" />
-            LABFLOW <span style={{ fontSize: 14, color: 'var(--ink-2)' }}>· admin</span>
+            <img src="/images/tree-eqs-logo.svg" alt="Tree-Eqs" width="138" height="36" />
+            <span style={{ fontSize: 14, color: 'var(--ink-2)' }}>· admin</span>
           </Link>
           <ul>
             <li>

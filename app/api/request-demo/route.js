@@ -63,7 +63,7 @@ export async function POST(request) {
           const info = await transporter.sendMail({
             from: fromAddress,
             to: recipient,
-            subject: `Labflow: New Demo Request from ${name} at ${companyName}`,
+            subject: `Tree-Eqs: New Demo Request from ${name} at ${companyName}`,
             text: `
 Demo Request Details:
 -------------------

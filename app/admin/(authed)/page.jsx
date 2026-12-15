@@ -44,7 +44,7 @@ export default async function AdminHomePage() {
       <div className="container">
         <div className="lf-eyebrow">OVERVIEW</div>
         <h1 className="lf-h1 medium" style={{ marginBottom: 24 }}>
-          Labflow control room.
+          Tree-Eqs control room.
         </h1>
 
         <div className="lf-grid-3" style={{ marginTop: 24 }}>

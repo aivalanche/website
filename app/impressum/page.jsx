@@ -2,8 +2,8 @@ import Footer from '@/components/footer/Footer'
 import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 
 export const metadata = {
-  title: 'Impressum | Labflow',
-  description: 'Legal notice and contact details for Labflow / Tree-Eqs.',
+  title: 'Impressum',
+  description: 'Legal notice and contact details for Tree-Eqs.',
   alternates: { canonical: '/impressum' },
 }
 
@@ -16,7 +16,7 @@ export default function ImpressumPage() {
         <div className="container">
           <div className="lf-eyebrow">LEGAL / IMPRESSUM</div>
           <h1 className="lf-h1 medium">Impressum.</h1>
-          <p className="lf-lede">Legal information and contact details for the operator of Labflow.</p>
+          <p className="lf-lede">Legal information and contact details for the operator of Tree-Eqs.</p>
         </div>
       </section>
 
@@ -28,7 +28,7 @@ export default function ImpressumPage() {
               <br />
               KI-Software fuer Unternehmen
               <br />
-              Operator of the Labflow platform.
+              Operator of the Tree-Eqs platform.
             </p>
             <p>
               Contact: <a href="mailto:support@tree-eqs.com">support@tree-eqs.com</a>

@@ -6,14 +6,14 @@ import Link from 'next/link'
 const siteUrl = 'https://www.tree-eqs.com'
 
 export const metadata = {
-  title: 'Sitemap | Labflow',
-  description: 'Find the Labflow homepage, demo booking form and legal information.',
+  title: 'Sitemap',
+  description: 'Find the Tree-Eqs homepage, demo booking form and legal information.',
   alternates: {
     canonical: '/sitemap',
   },
   openGraph: {
-    title: 'Sitemap | Labflow',
-    description: 'Quick access to every Labflow page.',
+    title: 'Sitemap | Tree-Eqs',
+    description: 'Quick access to every Tree-Eqs page.',
     url: `${siteUrl}/sitemap`,
     type: 'website',
   },
@@ -47,7 +47,7 @@ export default function SitemapPage() {
       <section className="lf-page-hero">
         <div className="container">
           <div className="lf-eyebrow">SITEMAP / DIRECTORY</div>
-          <h1 className="lf-h1 medium">Explore Labflow.</h1>
+          <h1 className="lf-h1 medium">Explore Tree-Eqs.</h1>
         </div>
       </section>
 

@@ -4,9 +4,9 @@ import getMarkDownData from '@/utils/getMarkDownData'
 import ReactMarkdown from 'react-markdown'
 
 export const metadata = {
-  title: 'Privacy Policy | Labflow',
-  description: 'How Labflow collects, uses and protects your personal information.',
-  keywords: ['privacy policy labflow', 'gdpr lab automation', 'instrument data retention'],
+  title: 'Privacy Policy',
+  description: 'How Tree-Eqs collects, uses and protects your personal information.',
+  keywords: ['privacy policy tree-eqs', 'gdpr lab automation', 'instrument data retention'],
   alternates: { canonical: '/privacy' },
   robots: { index: true, follow: true },
 }

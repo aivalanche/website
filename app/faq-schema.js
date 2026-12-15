@@ -5,7 +5,7 @@ const questions = [
   ],
   [
     'Can I use my existing instruments?',
-    'Labflow works with oscilloscopes, power supplies, electronic loads, multimeters and more. Tell us which instruments you use when you book a demo and we’ll check compatibility.',
+    'Tree-Eqs works with oscilloscopes, power supplies, electronic loads, multimeters and more. Tell us which instruments you use when you book a demo and we’ll check compatibility.',
   ],
   [
     'Can I repeat a test?',

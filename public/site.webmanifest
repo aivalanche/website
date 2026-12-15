@@ -1,31 +1,31 @@
 {
-  "name": "Labflow",
-  "short_name": "Labflow",
+  "name": "Tree-Eqs",
+  "short_name": "Tree-Eqs",
   "description": "The AI agent that talks to your lab instruments.",
   "icons": [
     {
-      "src": "/icons/labflow-192.png",
+      "src": "/icons/tree-eqs-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/labflow-256.png",
+      "src": "/icons/tree-eqs-256.png",
       "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/labflow-384.png",
+      "src": "/icons/tree-eqs-384.png",
       "sizes": "384x384",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/labflow-512.png",
+      "src": "/icons/tree-eqs-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "theme_color": "#f9f9f6",

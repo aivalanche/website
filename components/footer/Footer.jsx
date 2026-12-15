@@ -16,7 +16,7 @@ export default function Footer({ demoHref = '/request-demo' }) {
           </Link>
         </div>
         <div className="lf-legal">
-          <span>© {new Date().getFullYear()} Labflow</span>
+          <span>© {new Date().getFullYear()} Tree-Eqs</span>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/impressum">Impressum</Link>

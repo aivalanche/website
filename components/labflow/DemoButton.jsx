@@ -23,14 +23,14 @@ export default function DemoButton() {
       <dialog
         ref={dialog}
         className="lf-demo"
-        aria-label="Labflow product walkthrough"
+        aria-label="Tree-Eqs product walkthrough"
         onClose={() => setPlaying(false)}
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current.close()
         }}>
         <div>
           <div className="lf-demo-bar">
-            Labflow demo
+            Tree-Eqs demo
             <button type="button" aria-label="Close demo" onClick={() => dialog.current.close()}>
               <X size={22} />
             </button>
@@ -42,7 +42,7 @@ export default function DemoButton() {
               playsInline
               muted
               src="/images/labflow-demo.mp4"
-              aria-label="Labflow creates and runs a converter test using three instruments">
+              aria-label="Tree-Eqs creates and runs a converter test using three instruments">
               <track kind="captions" src="/images/labflow-demo.vtt" srcLang="en" label="English" />
             </video>
           )}

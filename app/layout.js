@@ -8,11 +8,11 @@ import './labflow.css'
 import './home.css'
 
 const siteUrl = 'https://www.tree-eqs.com'
-const siteName = 'Labflow'
-const defaultTitle = 'Labflow — AI for electronic test and measurement'
+const siteName = 'Tree-Eqs'
+const defaultTitle = 'Tree-Eqs — AI for electronic test and measurement'
 const defaultDescription =
-  'Describe a test in plain English. Labflow controls your lab instruments, runs measurements, plots results and writes a report.'
-const defaultOgImage = '/images/labflow-control-diagram-generated.webp'
+  'Describe a test in plain English. Tree-Eqs controls your lab instruments, runs measurements, plots results and writes a report.'
+const defaultOgImage = '/images/tree-eqs-share.png'
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
 const archivo = Archivo({
@@ -33,10 +33,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   title: {
     default: defaultTitle,
-    template: '%s · Labflow',
+    template: '%s · Tree-Eqs',
   },
   description: defaultDescription,
-  keywords: ['Labflow', 'electronic test and measurement', 'lab automation', 'instrument control software'],
+  keywords: ['Tree-Eqs', 'electronic test and measurement', 'lab automation', 'instrument control software'],
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: '/',
@@ -62,7 +62,7 @@ export const metadata = {
         url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: 'Labflow connects to multiple electronic test instruments',
+        alt: 'Tree-Eqs: AI for electronic test and measurement',
       },
     ],
   },
@@ -86,11 +86,10 @@ export const metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icons/labflow-16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/icons/labflow-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icons/labflow-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icons/labflow-512.png', sizes: '512x512', type: 'image/png' },
-      { url: '/images/labflow-icon.svg', type: 'image/svg+xml' },
+      { url: '/icons/tree-eqs-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/icons/tree-eqs-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icons/tree-eqs-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/tree-eqs-512.png', sizes: '512x512', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
     apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
@@ -121,10 +120,10 @@ export default function RootLayout({ children }) {
         url: siteUrl,
         logo: {
           '@type': 'ImageObject',
-          url: `${siteUrl}/icons/labflow-512.png`,
+          url: `${siteUrl}/icons/tree-eqs-512.png`,
           width: 512,
           height: 512,
-          caption: 'Labflow logo',
+          caption: 'Tree-Eqs logo',
         },
         contactPoint: [
           {

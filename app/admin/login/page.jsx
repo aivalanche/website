@@ -3,7 +3,7 @@ import { isAuthed } from '@/lib/admin/auth'
 import LoginForm from './LoginForm'
 
 export const metadata = {
-  title: 'Sign in · Labflow admin',
+  title: 'Sign in',
   robots: { index: false, follow: false },
 }
 
@@ -21,7 +21,7 @@ export default function LoginPage() {
           background: 'var(--bg)',
         }}>
         <div style={{ width: '100%', maxWidth: 380 }}>
-          <div className="lf-eyebrow">LABFLOW · ADMIN</div>
+          <div className="lf-eyebrow">TREE-EQS · ADMIN</div>
           <h1 className="lf-h1 medium" style={{ marginBottom: 8 }}>
             Sign in.
           </h1>

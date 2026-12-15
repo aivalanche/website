@@ -138,9 +138,9 @@ export async function POST(request) {
 
           // Prepare email options
           const mailOptions = {
-            from: formatEmailAddress(fromEmail, 'Labflow Contact Form'),
+            from: formatEmailAddress(fromEmail, 'Tree-Eqs Contact Form'),
             to: recipient,
-            subject: `Labflow: Contact Form Submission from ${name}`,
+            subject: `Tree-Eqs: Contact Form Submission from ${name}`,
             text: `
 Name: ${name}
 Email: ${email}

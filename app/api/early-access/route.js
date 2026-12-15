@@ -58,10 +58,10 @@ export async function POST(request) {
       await transporter.sendMail({
         from: process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER,
         to: process.env.ADMIN_NOTIFY_EMAIL || 'edonderguti@gmail.com',
-        subject: `New Labflow waitlist signup: ${email}`,
+        subject: `New Tree-Eqs waitlist signup: ${email}`,
         html: `<div style="font-family:-apple-system,system-ui,sans-serif;max-width:480px;margin:0 auto;padding:24px">
 <div style="background:#ff4d12;padding:24px;color:#fff;margin-bottom:16px">
-  <h2 style="margin:0 0 8px 0;font-size:20px">New Labflow waitlist signup</h2>
+  <h2 style="margin:0 0 8px 0;font-size:20px">New Tree-Eqs waitlist signup</h2>
 </div>
 <div style="background:#f4f4f1;padding:20px;border:1px solid #d4d4cf">
   <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>

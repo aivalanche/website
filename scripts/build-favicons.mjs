@@ -1,4 +1,4 @@
-// Render the Labflow brand SVG to every favicon / app-icon size we need,
+// Render the Tree-Eqs icon to every favicon / app-icon size we need,
 // and bundle a multi-resolution favicon.ico. Run with: node scripts/build-favicons.mjs
 
 import fs from 'node:fs/promises'
@@ -7,7 +7,7 @@ import sharp from 'sharp'
 import pngToIco from 'png-to-ico'
 
 const root = path.resolve(new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
-const SVG_PATH = path.join(root, 'public', 'images', 'labflow-icon.svg')
+const SVG_PATH = path.join(root, 'public', 'images', 'tree-eqs-icon.svg')
 const ICONS_DIR = path.join(root, 'public', 'icons')
 
 // background = transparent. Sizes we ship.
@@ -16,15 +16,17 @@ const ICO_SIZES = [16, 32, 48]
 
 await fs.mkdir(ICONS_DIR, { recursive: true })
 const svg = await fs.readFile(SVG_PATH)
+// At 16px the mark's five lines blur together, so that size has its own pixel-aligned drawing.
+const svg16 = await fs.readFile(SVG_PATH.replace('.svg', '-16.svg'))
 
 console.log(`Rendering ${PNG_SIZES.length} PNG sizes from ${path.relative(root, SVG_PATH)}…`)
 const renderedPngs = {}
 for (const size of PNG_SIZES) {
-  const buf = await sharp(svg, { density: 384 })
+  const buf = await sharp(size === 16 ? svg16 : svg, { density: size === 16 ? 72 : 384 })
     .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png({ compressionLevel: 9 })
     .toBuffer()
-  const out = path.join(ICONS_DIR, `labflow-${size}.png`)
+  const out = path.join(ICONS_DIR, `tree-eqs-${size}.png`)
   await fs.writeFile(out, buf)
   renderedPngs[size] = buf
   console.log(`  ${path.relative(root, out)}  ${buf.length} bytes`)
@@ -32,8 +34,8 @@ for (const size of PNG_SIZES) {
 
 // Apple touch icon — solid-background variant looks cleaner on iOS.
 const appleTouch = await sharp(svg, { density: 512 })
-  .resize(180, 180, { fit: 'contain', background: { r: 236, g: 236, b: 234, alpha: 1 } })
-  .flatten({ background: { r: 236, g: 236, b: 234 } })
+  .resize(180, 180, { fit: 'contain', background: { r: 249, g: 249, b: 246, alpha: 1 } })
+  .flatten({ background: { r: 249, g: 249, b: 246 } })
   .png({ compressionLevel: 9 })
   .toBuffer()
 await fs.writeFile(path.join(ICONS_DIR, 'apple-touch-icon.png'), appleTouch)
