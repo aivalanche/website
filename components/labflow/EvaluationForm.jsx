@@ -6,8 +6,8 @@ import countries from '@/data/countries.json'
 import { COMPANY_SIZES, DEPARTMENTS, TELEMETRY_NOTICE } from '@/lib/evaluation/options'
 
 const SUBMIT_ERRORS = {
-  429: 'We received several requests from your network. Try again in an hour, or email support@aivalanche.de.',
-  default: 'We couldn’t send your request. Try again, or email support@aivalanche.de.',
+  429: 'We received several requests from your network. Try again in an hour, or email support@tree-eqs.com.',
+  default: 'We couldn’t send your request. Try again, or email support@tree-eqs.com.',
 }
 
 export default function EvaluationForm() {
