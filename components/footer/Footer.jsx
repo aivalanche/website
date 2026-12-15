@@ -11,9 +11,14 @@ export default function Footer({ demoHref = '/request-demo' }) {
             <Brand />
             <p>AI for electronic test and measurement.</p>
           </div>
-          <Link className="btn orange" href={demoHref}>
-            Book a demo <ArrowUpRight size={17} aria-hidden />
-          </Link>
+          <div className="lf-footer-actions">
+            <Link className="btn" href="/request-evaluation">
+              Request evaluation
+            </Link>
+            <Link className="btn orange" href={demoHref}>
+              Book a demo <ArrowUpRight size={17} aria-hidden />
+            </Link>
+          </div>
         </div>
         <div className="lf-legal">
           <span>© {new Date().getFullYear()} Tree-Eqs</span>

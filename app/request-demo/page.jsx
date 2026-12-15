@@ -1,6 +1,7 @@
 'use client'
 import Footer from '@/components/footer/Footer'
 import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
+import Link from 'next/link'
 import { useState } from 'react'
 
 export default function RequestDemo() {
@@ -56,7 +57,7 @@ export default function RequestDemo() {
               Tell us what you want to measure. We’ll show you how to run that test in Tree-Eqs.
             </p>
             <p className="lf-trial">
-              Ask us about a <strong>free 14-day trial</strong>.
+              Want to try it yourself? <Link href="/request-evaluation">Request a free two-week evaluation</Link>.
             </p>
             <img src="/images/oscilloscope.webp" width="370" height="247" alt="" />
           </div>

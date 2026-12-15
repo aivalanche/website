@@ -16,6 +16,13 @@ export const seoRoutes = [
     priority: 0.85,
   },
   {
+    path: '/request-evaluation',
+    title: 'Request an evaluation',
+    description: 'Request a free two-week LabFlow evaluation for your company.',
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/privacy',
     title: 'Privacy policy',
     description: 'How Tree-Eqs handles data.',

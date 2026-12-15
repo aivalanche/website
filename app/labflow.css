@@ -581,6 +581,184 @@
   gap: 16px;
   margin-top: 6px;
 }
+.lf-booking .lf-trial a,
+.lf-evaluation a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Evaluation request form */
+.lf-root .lf-evaluation {
+  gap: 32px;
+}
+.lf-evaluation fieldset {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.lf-evaluation legend {
+  margin-bottom: 18px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+.lf-evaluation .lf-optional {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.lf-evaluation select.lf-input {
+  appearance: none;
+  background: var(--panel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23141412' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+  padding-right: 36px;
+}
+.lf-root .lf-evaluation .lf-textarea {
+  min-height: 96px;
+}
+.lf-root .lf-evaluation [aria-invalid='true'] {
+  border-color: #b22800;
+}
+.lf-evaluation .lf-error {
+  color: #b22800;
+  font-size: 14px;
+}
+.lf-evaluation .lf-notice {
+  border-radius: 8px;
+  background: var(--bg-2);
+  padding: 20px;
+}
+.lf-evaluation .lf-notice h2 {
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.lf-evaluation .lf-notice p {
+  font-size: 15px;
+}
+.lf-root .lf-evaluation .lf-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  font-size: 15px;
+}
+.lf-evaluation .lf-check input {
+  flex: none;
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orange);
+}
+.lf-evaluation .lf-choices {
+  display: flex;
+  gap: 24px;
+}
+.lf-received {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: clamp(20px, 3vw, 44px);
+}
+.lf-root .lf-received:focus {
+  outline: none;
+}
+.lf-received h2 {
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.lf-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Evaluation admin */
+.lf-evaluations {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+.lf-filters,
+.lf-evaluation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.lf-evaluation-card {
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 22px;
+}
+.lf-evaluation-card header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.lf-evaluation-card h2 {
+  font-weight: 700;
+  font-size: 20px;
+}
+.lf-evaluation-card dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  font-size: 15px;
+}
+.lf-evaluation-card dt {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lf-evaluation-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.lf-evaluation-card .lf-status {
+  align-self: start;
+  border-radius: 4px;
+  background: var(--bg-2);
+  padding: 4px 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.lf-evaluation-card .lf-status.review {
+  background: #ffe9a8;
+}
+.lf-evaluation-card .lf-flags {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+  list-style: disc;
+}
+.lf-evaluation-card .lf-flags:empty {
+  display: none;
+}
+.lf-evaluation-card .lf-flags button {
+  margin-left: 6px;
+  text-decoration: underline;
+}
+.lf-evaluation-actions label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lf-root .lf-evaluation-actions .lf-input {
+  padding: 9px 12px;
+  font-size: 15px;
+}
 .lf-finder {
   margin-block: 36px 0;
 }

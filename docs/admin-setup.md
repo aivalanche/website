@@ -46,6 +46,7 @@ Visit:
 
 - `/admin/login` → sign in with `ADMIN_PASSWORD`
 - `/admin` → overview (KPIs, top pages, recent emails)
+- `/admin/evaluations` → review evaluation requests, record demos, start trials
 - `/admin/email` → send a single message or broadcast to the waitlist
 - `/admin/visitors` → page-view log (hashed IPs, /24 prefixes, country if CloudFront passes it)
 - `/admin/heatmap?path=/` → click density per page
@@ -56,12 +57,41 @@ In AWS Amplify console → environment variables, add the same set listed in `.e
 
 Convex itself has nothing to deploy — it already runs in its own cloud. When you push to `main`, Amplify just builds Next.js and starts hitting the same Convex deployment.
 
+## Evaluation requests
+
+`/request-evaluation` is the public form. `convex/evaluations.ts` holds the rules: one free two-week evaluation per company, and everyone on it shares the same dates. Only a company with the same name, website and country is recognised automatically. Weaker matches are shown in the admin area for a person to decide.
+
+Setup, once per Convex deployment (dev and production need their own value):
+
+```bash
+npx convex env set EVALUATION_SECRET <64 hex characters>          # dev
+npx convex env set EVALUATION_SECRET <64 hex characters> --prod   # production
+npx convex deploy                                                 # production functions
+```
+
+Set the matching `EVALUATION_SECRET` in `.env.local` (dev) and in Amplify (production). `EVALUATION_BOOKING_URL` and `EVALUATION_INSTALL_URL` add the calendar and installation links to the emails.
+
+When the terms, privacy policy or telemetry notice change, update `CONSENT_VERSION` in `lib/evaluation/options.js`. It is stored with each registration as the record of what the person agreed to.
+
+### Activation
+
+The two weeks start on the first successful activation. LabFlow's activation server (not the desktop app, where the key could be extracted) calls:
+
+```
+POST /api/evaluations/activate
+Authorization: Bearer <EVALUATION_ACTIVATION_KEY>
+{ "evaluationId": "<ID from the applicant's email>" }
+```
+
+It returns `allowed: true` with the company, trial, license count and dates, or status 403 with a `reason`: `not_found`, `not_approved`, `demo_required` or `trial_completed`. The license count is reported, not enforced. Until LabFlow calls this, use "Start two-week trial now" in `/admin/evaluations`.
+
 ## Data flowing into Convex
 
 | Table | Source |
 |---|---|
 | `waitlist` | `/api/early-access` (home page signup form) |
 | `demoRequests` | `/api/request-demo` |
+| `evaluationCompanies`, `evaluationRegistrations`, `evaluationTrials` | `/api/request-evaluation` and `/admin/evaluations` |
 | `contactSubmissions` | `/api/contact` |
 | `visitors` | `/api/track` via the `<Tracker />` client component on every page |
 | `clicks` | `/api/track` (also Tracker — every click on the public site) |

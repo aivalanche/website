@@ -1,13 +1,7 @@
 import { NextResponse } from 'next/server'
-import crypto from 'crypto'
 import { convex } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
-
-const SALT = process.env.IP_HASH_SALT || 'labflow-default-salt-change-me'
-
-function hashIp(ip) {
-  return crypto.createHash('sha256').update(SALT).update(ip).digest('hex').slice(0, 32)
-}
+import { getIp, hashIp } from '@/lib/clientIp'
 
 function prefixIp(ip) {
   // IPv4 /24 (truncate last octet) or IPv6 first 4 groups.
@@ -18,14 +12,6 @@ function prefixIp(ip) {
   const parts = ip.split('.')
   if (parts.length !== 4) return 'unknown'
   return `${parts[0]}.${parts[1]}.${parts[2]}.0/24`
-}
-
-function getIp(request) {
-  const xff = request.headers.get('x-forwarded-for')
-  if (xff) return xff.split(',')[0].trim()
-  const real = request.headers.get('x-real-ip')
-  if (real) return real
-  return '0.0.0.0'
 }
 
 export async function POST(request) {

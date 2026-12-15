@@ -9,9 +9,11 @@
  */
 
 import type * as clicks from "../clicks.js";
+import type * as companyMatch from "../companyMatch.js";
 import type * as contact from "../contact.js";
 import type * as demoRequests from "../demoRequests.js";
 import type * as emails from "../emails.js";
+import type * as evaluations from "../evaluations.js";
 import type * as visitors from "../visitors.js";
 import type * as waitlist from "../waitlist.js";
 
@@ -23,9 +25,11 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   clicks: typeof clicks;
+  companyMatch: typeof companyMatch;
   contact: typeof contact;
   demoRequests: typeof demoRequests;
   emails: typeof emails;
+  evaluations: typeof evaluations;
   visitors: typeof visitors;
   waitlist: typeof waitlist;
 }>;

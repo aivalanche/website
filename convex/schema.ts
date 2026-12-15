@@ -72,4 +72,66 @@ export default defineSchema({
     audienceSize: v.optional(v.number()),
     sentBy: v.optional(v.string()),
   }).index('by_sentAt', ['sentAt']),
+
+  // --- LabFlow evaluations (/request-evaluation) ---
+  // Read and written only through convex/evaluations.ts, which requires
+  // EVALUATION_SECRET because these rows hold personal data.
+  evaluationCompanies: defineTable({
+    name: v.string(),
+    nameKey: v.string(),
+    website: v.string(),
+    domain: v.string(),
+    country: v.string(),
+    size: v.optional(v.string()),
+    commercialSince: v.optional(v.number()),
+    createdAt: v.number(),
+  })
+    .index('by_domain', ['domain'])
+    .index('by_nameKey', ['nameKey']),
+
+  // One two-week evaluation. Everyone attached to it shares its dates.
+  evaluationTrials: defineTable({
+    companyId: v.id('evaluationCompanies'),
+    kind: v.union(v.literal('standard'), v.literal('additional')),
+    licenses: v.number(),
+    demoAt: v.optional(v.number()),
+    demoCompletedAt: v.optional(v.number()),
+    startedAt: v.optional(v.number()),
+    expiresAt: v.optional(v.number()),
+    createdAt: v.number(),
+  }).index('by_company', ['companyId']),
+
+  evaluationRegistrations: defineTable({
+    firstName: v.string(),
+    lastName: v.string(),
+    email: v.string(),
+    jobTitle: v.string(),
+    department: v.string(),
+    companyId: v.id('evaluationCompanies'),
+    trialId: v.optional(v.id('evaluationTrials')),
+    // Demo and trial statuses are derived from the trial, not stored here.
+    decision: v.union(v.literal('received'), v.literal('pending'), v.literal('approved'), v.literal('rejected')),
+    decidedAt: v.optional(v.number()),
+    matches: v.array(v.object({ companyId: v.id('evaluationCompanies'), signals: v.array(v.string()) })),
+    companyHadTrial: v.boolean(),
+    freeEmail: v.boolean(),
+    wantsExtraLicenses: v.boolean(),
+    extraLicensesNote: v.optional(v.string()),
+    consent: v.object({
+      version: v.string(),
+      termsAcceptedAt: v.number(),
+      privacyAcknowledgedAt: v.number(),
+      marketingOptInAt: v.optional(v.number()),
+    }),
+    emails: v.array(
+      v.object({ template: v.string(), sentAt: v.number(), ok: v.boolean(), error: v.optional(v.string()) }),
+    ),
+    ipHash: v.string(),
+    createdAt: v.number(),
+  })
+    .index('by_createdAt', ['createdAt'])
+    .index('by_email', ['email', 'createdAt'])
+    .index('by_ip', ['ipHash', 'createdAt'])
+    .index('by_company', ['companyId'])
+    .index('by_trial', ['trialId']),
 })

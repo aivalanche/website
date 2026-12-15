@@ -34,6 +34,9 @@ export default function AdminLayout({ children }) {
               <Link href="/admin">Overview</Link>
             </li>
             <li>
+              <Link href="/admin/evaluations">Evaluations</Link>
+            </li>
+            <li>
               <Link href="/admin/email">Email</Link>
             </li>
             <li>
