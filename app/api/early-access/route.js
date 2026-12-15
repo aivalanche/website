@@ -103,14 +103,3 @@ export async function POST(request) {
     { status: 500 },
   )
 }
-
-export async function GET() {
-  try {
-    const { convex } = await import('@/lib/convex')
-    const { api } = await import('@/convex/_generated/api')
-    const entries = await convex().query(api.waitlist.list, {})
-    return NextResponse.json({ count: entries.length, entries })
-  } catch (e) {
-    return NextResponse.json({ error: e?.message }, { status: 500 })
-  }
-}
