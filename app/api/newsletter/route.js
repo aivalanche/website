@@ -10,15 +10,12 @@ export async function POST(request) {
     const recipients = ['edonderguti@aivalanche.de', 'gazmendalia@gmail.com']
 
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: 465,
+      host: process.env.SMTP_HOST || 'email-smtp.us-east-1.amazonaws.com',
+      port: parseInt(process.env.SMTP_PORT || '465'),
       secure: true,
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
-      },
-      tls: {
-        rejectUnauthorized: false,
       },
     })
 
@@ -33,7 +30,7 @@ export async function POST(request) {
       recipients.map(async (recipient) => {
         try {
           const info = await transporter.sendMail({
-            from: `"Newsletter Subscription" <${process.env.SMTP_USER}>`,
+            from: `"Newsletter Subscription" <${process.env.SMTP_FROM_EMAIL}>`,
             to: recipient,
             subject: `New Newsletter Subscription`,
             text: `

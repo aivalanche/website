@@ -5,6 +5,7 @@
     "moduleResolution": "Bundler",
     "jsx": "preserve",
     "skipLibCheck": true,
+    "noEmit": true,
     "isolatedModules": true,
     "target": "ESNext",
     "lib": ["ES2021", "dom"],
