@@ -21,7 +21,7 @@ export async function POST(request) {
       console.error('[demo] Convex write failed:', e?.message)
     }
 
-    const recipients = ['edonderguti@aivalanche.de', 'gazmendalia@gmail.com']
+    const recipients = [process.env.ADMIN_NOTIFY_EMAIL || 'edonderguti@gmail.com']
 
     // SES SMTP. SMTP_USER is an IAM access key id — never use it as a From.
     const transporter = nodemailer.createTransport({

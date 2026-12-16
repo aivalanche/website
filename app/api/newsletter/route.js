@@ -7,7 +7,7 @@ export async function POST(request) {
     const { email } = await request.json()
 
     // Array of recipients
-    const recipients = ['edonderguti@aivalanche.de', 'gazmendalia@gmail.com']
+    const recipients = [process.env.ADMIN_NOTIFY_EMAIL || 'edonderguti@gmail.com']
 
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'email-smtp.us-east-1.amazonaws.com',
