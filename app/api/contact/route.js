@@ -85,7 +85,7 @@ export async function POST(request) {
     }
 
     // Recipients
-    const recipients = ['edonderguti@aivalanche.de', 'gazmendalia@gmail.com']
+    const recipients = [process.env.ADMIN_NOTIFY_EMAIL || 'edonderguti@gmail.com']
 
     // Create transporter — credentials come from env so we don't ship them in source.
     let transporter
