@@ -34,7 +34,7 @@ We need the required fields to handle your request. You do not have to provide t
 
 ## When you request an evaluation
 
-We store the details you enter about yourself and your company, when you accepted the terms, and whether you want news by email. We compare your company's name, website, country and email domain with earlier requests, because each company gets one free evaluation. A member of our team decides on every request. To prevent abuse, we also store a scrambled code made from your IP address.
+We store the details you enter about yourself and your company, when you accepted the terms, and whether you want news by email. We compare your company's name, website, country and email domain with earlier requests, because each company gets one free evaluation. A member of our team decides on every request. To prevent abuse, we also store a scrambled code made from your IP address. If we approve your request, we store a scrambled copy of your personal download link so that we can check it.
 
 The legal basis is Art. 6(1)(b) GDPR, and our legitimate interest in offering one free evaluation per company (Art. 6(1)(f) GDPR). We send news only with your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time.
 

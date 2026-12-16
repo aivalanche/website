@@ -7,9 +7,14 @@ export default function SecondaryNavbar({ demoHref = '/request-demo' }) {
     <header className="lf-header">
       <nav className="lf-nav container" aria-label="Main">
         <Brand />
-        <Link className="btn solid lf-book" href={demoHref}>
-          Book a demo <ArrowUpRight size={17} aria-hidden />
-        </Link>
+        <div className="lf-nav-actions">
+          <Link className="lf-nav-download" href="/request-evaluation">
+            Download
+          </Link>
+          <Link className="btn solid lf-book" href={demoHref}>
+            Book a demo <ArrowUpRight size={17} aria-hidden />
+          </Link>
+        </div>
       </nav>
     </header>
   )

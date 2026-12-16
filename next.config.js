@@ -17,6 +17,7 @@ const nextConfig = {
     return [
       { source: '/pricing', destination: '/request-demo', permanent: false },
       { source: '/contact', destination: '/request-demo', permanent: false },
+      { source: '/download', destination: '/request-evaluation', permanent: false },
       ...['/product', '/instruments', '/agents', '/protocols', '/docs', '/changelog', '/openclaw'].map((source) => ({
         source,
         destination: '/',

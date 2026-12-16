@@ -126,9 +126,11 @@ export default defineSchema({
     emails: v.array(
       v.object({ template: v.string(), sentAt: v.number(), ok: v.boolean(), error: v.optional(v.string()) }),
     ),
+    download: v.optional(v.object({ tokenHash: v.string(), expiresAt: v.number() })),
     ipHash: v.string(),
     createdAt: v.number(),
   })
+    .index('by_download', ['download.tokenHash'])
     .index('by_createdAt', ['createdAt'])
     .index('by_email', ['email', 'createdAt'])
     .index('by_ip', ['ipHash', 'createdAt'])

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Plus } from 'lucide-react'
+import { ArrowRight, Download, Plus } from 'lucide-react'
 import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 import Footer from '@/components/footer/Footer'
 import ScopeExample from '@/components/labflow/ScopeExample'
@@ -51,6 +51,9 @@ export default function HomePage() {
               </Link>
               <DemoButton />
             </div>
+            <Link className="lf-get" href="/request-evaluation">
+              <Download size={18} aria-hidden /> Download Labflow for Windows
+            </Link>
           </div>
           <ScopeExample />
         </div>

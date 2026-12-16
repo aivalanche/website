@@ -5,7 +5,8 @@ import { pageMetadata } from '../seo'
 
 export const metadata = pageMetadata({
   title: 'Request an evaluation',
-  description: 'Request a free two-week Labflow evaluation for your company, including a one-hour live demo.',
+  description:
+    'Download Labflow for Windows. Request a free two-week evaluation for your company, including a one-hour live demo.',
   path: '/request-evaluation',
 })
 
@@ -20,6 +21,10 @@ export default function RequestEvaluationPage() {
             <p className="lf-lede">
               Request access to a two-week Labflow evaluation. Approved users receive a one-hour live demo session with
               the Tree-Eqs team to help get started.
+            </p>
+            <p className="lf-trial">
+              Fill in this form to get the download. We review every request, then email you a personal download link
+              for Windows.
             </p>
             <img src="/images/oscilloscope.webp" width="370" height="247" alt="" />
           </div>

@@ -69,13 +69,13 @@ npx convex env set EVALUATION_SECRET <64 hex characters> --prod   # production
 npx convex deploy                                                 # production functions
 ```
 
-Set the matching `EVALUATION_SECRET` in `.env.local` (dev) and in Amplify (production). `EVALUATION_BOOKING_URL` and `EVALUATION_INSTALL_URL` add the calendar and installation links to the emails.
+Set the matching `EVALUATION_SECRET` in `.env.local` (dev) and in Amplify (production). `EVALUATION_BOOKING_URL` adds a calendar link to the approval email.
 
 When the terms, privacy policy or telemetry notice change, update `CONSENT_VERSION` in `lib/evaluation/options.js`. It is stored with each registration as the record of what the person agreed to.
 
 ### From approval to trial
 
-1. Approving a request emails the demo invitation, with the public download if `EVALUATION_INSTALL_URL` is set.
+1. Approving a request emails the demo invitation, with a personal download link that works for 14 days. **Resend last email** sends a fresh link.
 2. After the demo, choose **Mark demo completed**.
 3. In the app project's trial dashboard, create one invitation per person with app and API durations of two weeks. Paste each private link into that person's card and choose **Email private link**. We do not store the link.
 4. The clock starts when the app is first opened. The trial dashboard sends an alert; choose **Record trial start** then, so both systems agree.
@@ -83,6 +83,12 @@ When the terms, privacy policy or telemetry notice change, update `CONSENT_VERSI
 Each invitation has its own clock. If colleagues start on different days, adjust the durations in the trial dashboard so they end together.
 
 The app's trial server records the first launch, last check-in, last AI request, request count and a hashed installation identifier. The form's notice (`TELEMETRY_NOTICE`) and the privacy policy describe exactly that. Update them if the trial server changes.
+
+### Installer downloads
+
+The installer is in the `labflow-downloads-c233a932d36c` bucket behind CloudFront distribution `E3CDZRUXZC3GVY`. Requests for `*.exe` need a signature from the key group `labflow-website-downloads`; every other address there redirects to `/request-evaluation`. `/download/<token>` checks the personal link and redirects to a signed address that works for one hour.
+
+For a new release, upload the installer, allow its key in the bucket policy, and set `LABFLOW_INSTALLER_URL` on the `main` branch in Amplify to the new file. Then redeploy.
 
 ## Data flowing into Convex
 

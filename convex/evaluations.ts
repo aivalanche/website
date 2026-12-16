@@ -185,7 +185,7 @@ export const list = query({
       .order('desc')
       .take(500)
     return await Promise.all(
-      registrations.map(async ({ ipHash, ...registration }) => {
+      registrations.map(async ({ ipHash, download, ...registration }) => {
         const company = await ctx.db.get(registration.companyId)
         const trial = registration.trialId ? await ctx.db.get(registration.trialId) : null
         const trials = await trialsOf(ctx, registration.companyId)
@@ -360,6 +360,33 @@ export const activate = mutation({
       startedAt: trial.startedAt ?? null,
       expiresAt: company.commercialSince ? null : (trial.expiresAt ?? null),
     }
+  },
+})
+
+/** Replaces any earlier personal download link. */
+export const setDownload = mutation({
+  args: {
+    secret: v.string(),
+    id: v.id('evaluationRegistrations'),
+    tokenHash: v.string(),
+    expiresAt: v.number(),
+  },
+  handler: async (ctx, { secret, id, ...download }) => {
+    requireSecret(secret)
+    await getApprovedTrial(ctx, id)
+    await ctx.db.patch(id, { download })
+  },
+})
+
+export const canDownload = query({
+  args: { secret: v.string(), tokenHash: v.string(), now: v.number() },
+  handler: async (ctx, { secret, tokenHash, now }) => {
+    requireSecret(secret)
+    const registration = await ctx.db
+      .query('evaluationRegistrations')
+      .withIndex('by_download', (q) => q.eq('download.tokenHash', tokenHash))
+      .first()
+    return registration?.decision === 'approved' && now < (registration.download?.expiresAt ?? 0)
   },
 })
 

@@ -13,7 +13,7 @@ export default function Footer({ demoHref = '/request-demo' }) {
           </div>
           <div className="lf-footer-actions">
             <Link className="btn" href="/request-evaluation">
-              Request evaluation
+              Download Labflow
             </Link>
             <Link className="btn orange" href={demoHref}>
               Book a demo <ArrowUpRight size={17} aria-hidden />

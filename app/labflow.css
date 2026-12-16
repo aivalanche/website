@@ -587,6 +587,33 @@
   text-underline-offset: 3px;
 }
 
+.lf-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.lf-nav-download {
+  font-weight: 600;
+  font-size: 15px;
+}
+.lf-root .lf-get {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.lf-root a.lf-get {
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .lf-nav-download {
+    display: none;
+  }
+}
+
 /* Evaluation request form */
 .lf-root .lf-evaluation {
   gap: 32px;
