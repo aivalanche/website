@@ -1,3 +1,4 @@
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import Footer from '@/components/footer/Footer'
 import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
@@ -20,6 +21,9 @@ export default async function DownloadPage({ params }) {
   ])
   if (!allowed) redirect('/download/unavailable')
 
+  // People often open the email on a phone, where the installer is of no use.
+  const onWindows = /Windows NT/.test(headers().get('user-agent') || '')
+
   const details = [
     installer.version && `version ${installer.version}`,
     installer.megabytes && `${installer.megabytes} MB`,
@@ -36,7 +40,13 @@ export default async function DownloadPage({ params }) {
           <p className="lf-lede">
             Labflow for Windows{details && ` (${details})`}. Please have it installed and open before your live demo.
           </p>
-          <DownloadButton action={`/download/${params.token}/file`} />
+          {!onWindows && (
+            <p className="lf-lede">
+              <strong>This device does not run Windows.</strong> Open the link from our email on the Windows PC where
+              you want to use Labflow.
+            </p>
+          )}
+          <DownloadButton action={`/download/${params.token}/file`} quiet={!onWindows} />
         </div>
       </section>
 
