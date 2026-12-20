@@ -44,8 +44,8 @@ export default function TermsPage() {
             <h2>Free evaluations</h2>
             <p>
               Each company can have one free two-week evaluation after we approve its request. A one-hour live demo with
-              our team comes first. The two weeks start when the app is first opened from the private link we send you,
-              and everyone from your company shares the same dates. Further evaluations and licenses need our approval.
+              our team comes first. The two weeks start when Labflow first runs with the private link we send you, and
+              everyone from your company shares the same dates. Further evaluations and licenses need our approval.
               Private links are for the person we send them to.
             </p>
             <h2>Liability</h2>

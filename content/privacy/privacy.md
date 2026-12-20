@@ -38,9 +38,9 @@ We store the details you enter about yourself and your company, when you accepte
 
 The legal basis is Art. 6(1)(b) GDPR, and our legitimate interest in offering one free evaluation per company (Art. 6(1)(f) GDPR). We send news only with your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time.
 
-## When you use the evaluation version of the app
+## When you use the app during an evaluation
 
-While the app is running, it checks in with our server about once a minute. We record:
+An evaluation starts when you open the private link we send you. From then until it ends, while the app is running, it checks in with our server about once a minute. We record:
 
 - when it was first started and last seen
 - when it last sent a request to the AI, and how many requests it has sent
@@ -60,7 +60,7 @@ If you send us an email, we use it to answer you.
 
 - **Amazon Web Services** hosts the website and our mailboxes and sends our emails, in Germany, Ireland and the USA.
 - **Convex** runs the database that holds form entries and visitor statistics, in the USA.
-- **Anthropic** answers AI requests from the evaluation version of the app, in the USA.
+- **Anthropic** answers AI requests from the app during an evaluation, in the USA.
 - **Google** delivers some of our team's email, including notifications about new requests.
 
 Some of this data is processed in the United States. Such transfers rely on the European Commission's adequacy decision for companies certified under the EU-U.S. Data Privacy Framework, or on the EU's standard contractual clauses.

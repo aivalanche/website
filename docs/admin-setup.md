@@ -77,7 +77,7 @@ When the terms, privacy policy or telemetry notice change, update `CONSENT_VERSI
 
 1. Approving a request emails the demo invitation, with a personal download link that works for 14 days. **Resend last email** sends a fresh link, and the earlier one stops working. Right after either, the card shows the link, so you can pass it on yourself if the email does not arrive. It is shown only then, because we store only a hash of it.
 2. After the demo, choose **Mark demo completed**.
-3. In the app project's trial dashboard, create one invitation per person with app and API durations of two weeks. Paste each private link into that person's card and choose **Email private link**. We do not store the link.
+3. In the app project's trial dashboard, create one invitation per person with app and API durations of two weeks. Paste each private link into that person's card and choose **Email private link**. We do not store the link. The link opens a page that starts the trial in the Labflow the person already installed (from version 0.5.22). Without Labflow on that PC, the page offers the trial installer instead.
 4. The clock starts when the app is first opened. The trial dashboard sends an alert; choose **Record trial start** then, so both systems agree.
 
 Each invitation has its own clock. If colleagues start on different days, adjust the durations in the trial dashboard so they end together.
