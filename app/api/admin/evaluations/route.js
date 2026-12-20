@@ -32,8 +32,8 @@ export async function POST(request) {
   const secret = process.env.EVALUATION_SECRET || ''
 
   if (action === 'resend' && RESENDABLE.includes(body.template)) {
-    const sent = await emailApplicant(id, body.template)
-    return NextResponse.json({ sent: sent ? 1 : 0, failed: sent ? 0 : 1 })
+    const { ok, downloadUrl } = await emailApplicant(id, body.template)
+    return NextResponse.json({ sent: ok ? 1 : 0, failed: ok ? 0 : 1, downloadUrl })
   }
   if (action === 'sendLink') {
     const link = typeof body.link === 'string' ? body.link.trim() : ''
@@ -46,8 +46,8 @@ export async function POST(request) {
     if (!person?.trial?.demoCompletedAt) {
       return NextResponse.json({ error: 'The live demo must be completed first.' }, { status: 409 })
     }
-    const sent = await emailApplicant(id, 'access', { link })
-    return NextResponse.json({ sent: sent ? 1 : 0, failed: sent ? 0 : 1 })
+    const { ok } = await emailApplicant(id, 'access', { link })
+    return NextResponse.json({ sent: ok ? 1 : 0, failed: ok ? 0 : 1 })
   }
   if (!Object.hasOwn(actions, action)) return NextResponse.json({ error: 'Unknown action' }, { status: 400 })
 
@@ -61,8 +61,10 @@ export async function POST(request) {
     if (!result?.notify) return NextResponse.json({ sent: 0, failed: 0 })
 
     const note = typeof body.note === 'string' ? body.note.trim().slice(0, 1000) : ''
-    const sent = await Promise.all(result.notify.map((person) => emailApplicant(person, result.template, { note })))
-    return NextResponse.json({ sent: sent.filter(Boolean).length, failed: sent.filter((ok) => !ok).length })
+    const emails = await Promise.all(result.notify.map((person) => emailApplicant(person, result.template, { note })))
+    const sent = emails.filter((email) => email.ok).length
+    // Each of these actions emails only the person it was applied to.
+    return NextResponse.json({ sent, failed: emails.length - sent, downloadUrl: emails[0]?.downloadUrl })
   } catch (e) {
     if (e instanceof ConvexError) return NextResponse.json({ error: e.data }, { status: 409 })
     console.error('[evaluation] admin action failed:', e?.message)

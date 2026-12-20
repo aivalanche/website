@@ -84,8 +84,15 @@ function Evaluation({ registration: r }) {
       })
       const data = await response.json()
       if (!response.ok) setResult({ kind: 'err', text: data.error })
-      else if (data.failed) setResult({ kind: 'err', text: `${data.failed} email(s) could not be sent.` })
-      else setResult({ kind: 'ok', text: data.sent ? `Done. ${data.sent} email(s) sent.` : 'Saved.' })
+      else if (data.failed) {
+        setResult({ kind: 'err', text: `${data.failed} email(s) could not be sent.`, link: data.downloadUrl })
+      } else {
+        setResult({
+          kind: 'ok',
+          text: data.sent ? `Done. ${data.sent} email(s) sent.` : 'Saved.',
+          link: data.downloadUrl,
+        })
+      }
       router.refresh()
     } catch {
       setResult({ kind: 'err', text: 'Network error. Try again.' })
@@ -168,8 +175,40 @@ function Evaluation({ registration: r }) {
           </button>
         )}
         {result && <span className={`lf-form-msg ${result.kind}`}>{result.text}</span>}
+        {result?.link && <DownloadLink key={result.link} link={result.link} />}
       </div>
     </article>
+  )
+}
+
+/**
+ * For passing the link on yourself when the email does not arrive. We store
+ * only a hash of it, so it can be shown only right after the email is made.
+ */
+function DownloadLink({ link }) {
+  const [copied, setCopied] = useState(false)
+  const copy = () =>
+    navigator.clipboard.writeText(link).then(
+      () => setCopied(true),
+      () => {},
+    )
+
+  return (
+    <>
+      <label>
+        Download link in that email (shown only now, it is not stored)
+        <input
+          className="lf-input"
+          readOnly
+          value={link}
+          size={link.length}
+          onFocus={(event) => event.target.select()}
+        />
+      </label>
+      <button type="button" className="btn" onClick={copy}>
+        {copied ? 'Link copied' : 'Copy link'}
+      </button>
+    </>
   )
 }
 
