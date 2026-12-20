@@ -86,7 +86,7 @@ The app's trial server records the first launch, last check-in, last AI request,
 
 ### Installer downloads
 
-The installer is in the `labflow-downloads-c233a932d36c` bucket behind CloudFront distribution `E3CDZRUXZC3GVY`. Requests for `*.exe` need a signature from the key group `labflow-website-downloads`; every other address there redirects to `/request-evaluation`. `/download/<token>` checks the personal link and redirects to a signed address that works for one hour.
+The installer is in the `labflow-downloads-c233a932d36c` bucket behind CloudFront distribution `E3CDZRUXZC3GVY`. Requests for `*.exe` need a signature from the key group `labflow-website-downloads`; every other address there redirects to `/request-evaluation`. `/download/<token>` checks the personal link and shows a page with a download button. Only the button (a POST to `/download/<token>/file`) redirects to a signed address, which works for one hour. The link itself must never lead straight to the installer: company mail filters open every link in an email and hold the email back if they find a program behind one.
 
 For a new release, upload the installer, allow its key in the bucket policy, and set `LABFLOW_INSTALLER_URL` on the `main` branch in Amplify to the new file. Then redeploy.
 

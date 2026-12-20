@@ -10,8 +10,11 @@ function sessionId() {
   return visitId
 }
 
+// A personal download link works like a password, so its address is never recorded.
+const isPersonalLink = (path) => path.startsWith('/download/') && path !== '/download/unavailable'
+
 function shouldSkip(path) {
-  return path.startsWith('/admin') || path.startsWith('/api')
+  return path.startsWith('/admin') || path.startsWith('/api') || isPersonalLink(path)
 }
 
 async function send(payload) {
