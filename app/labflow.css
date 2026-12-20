@@ -148,10 +148,49 @@
 }
 .lf-root .lf-brand {
   display: inline-flex;
+  position: relative;
 }
 .lf-root .lf-brand img {
   width: 165px;
   height: auto;
+}
+/* Only the branches (88 of the 284 SVG units) catch the moving reflection. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (mask-image: none) or (-webkit-mask-image: none) {
+    .lf-root .lf-brand::after {
+      position: absolute;
+      -webkit-mask: url('/images/tree-eqs-logo.svg') left center / auto 100% no-repeat;
+      mask: url('/images/tree-eqs-logo.svg') left center / auto 100% no-repeat;
+      animation: lf-reflection 2.5s ease-in-out -1s infinite alternate;
+      inset: 0 69% 0 0;
+      background:
+        url('/images/tree-eqs-chrome.webp') left center / 100% 100% no-repeat,
+        linear-gradient(
+            150deg,
+            #050505 20%,
+            #454545 31%,
+            #101010 34%,
+            #030303 41%,
+            #606060 49%,
+            #d5d5d5 51%,
+            #181818 54%,
+            #090909 65%,
+            #525252 77%,
+            #080808 85%
+          )
+          0 0 / 100% 240% no-repeat;
+      background-blend-mode: hard-light;
+      pointer-events: none;
+      content: '';
+    }
+  }
+}
+@keyframes lf-reflection {
+  to {
+    background-position:
+      left center,
+      0 100%;
+  }
 }
 .lf-nav .lf-book {
   padding: 11px 17px;
