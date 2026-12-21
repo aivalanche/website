@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { convex } from '@/lib/convex'
+import { convex, serverSecret } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
 import { getIp, hashIp } from '@/lib/clientIp'
 import { emailApplicant, notifyTeam } from '@/lib/evaluation/emails'
@@ -24,7 +24,7 @@ export async function POST(request) {
   try {
     result = await convex().mutation(api.evaluations.register, {
       ...value,
-      secret: process.env.EVALUATION_SECRET || '',
+      secret: serverSecret(),
       ipHash: hashIp(getIp(request)),
       consentVersion: CONSENT_VERSION,
     })

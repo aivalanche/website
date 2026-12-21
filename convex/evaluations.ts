@@ -2,6 +2,7 @@ import { mutation, query, MutationCtx, QueryCtx } from './_generated/server'
 import { Doc, Id } from './_generated/dataModel'
 import { ConvexError, v } from 'convex/values'
 import { baseDomain, companyNameKey, emailDomain, isFreeEmail } from './companyMatch'
+import { requireSecret, withinTotalFormLimit } from './guard'
 
 const HOUR = 60 * 60 * 1000
 const DAY = 24 * HOUR
@@ -11,16 +12,6 @@ const MAX_PER_IP_PER_HOUR = 10
 type Company = Doc<'evaluationCompanies'>
 type Trial = Doc<'evaluationTrials'>
 type Registration = Doc<'evaluationRegistrations'>
-
-/**
- * Convex functions are callable by anyone who knows the deployment URL. These
- * ones handle personal data, so only our own server may call them.
- */
-function requireSecret(secret: string) {
-  const expected = process.env.EVALUATION_SECRET
-  if (!expected || expected.length < 32) throw new Error('EVALUATION_SECRET is not set on this Convex deployment.')
-  if (secret !== expected) throw new Error('Unauthorized')
-}
 
 function statusOf(registration: Registration, trial: Trial | null, company: Company | null, now: number) {
   if (registration.decision !== 'approved') return registration.decision
@@ -90,7 +81,9 @@ export const register = mutation({
       .query('evaluationRegistrations')
       .withIndex('by_ip', (q) => q.eq('ipHash', args.ipHash).gte('createdAt', now - HOUR))
       .take(MAX_PER_IP_PER_HOUR)
-    if (fromSameIp.length === MAX_PER_IP_PER_HOUR) return { outcome: 'rate_limited' as const }
+    if (fromSameIp.length === MAX_PER_IP_PER_HOUR || !(await withinTotalFormLimit(ctx, 'evaluation'))) {
+      return { outcome: 'rate_limited' as const }
+    }
 
     const nameKey = companyNameKey(args.companyName)
     const domain = baseDomain(new URL(args.website).hostname)

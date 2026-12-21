@@ -53,9 +53,17 @@ Visit:
 
 ## 4. Deploy
 
-In AWS Amplify console → environment variables, add the same set listed in `.env.example`. The Convex URL is safe to expose (it's a public deployment URL); the secrets are server-side only.
+In AWS Amplify console → environment variables, add the same set listed in `.env.example`. All of them are server-side only.
 
-Convex itself has nothing to deploy — it already runs in its own cloud. When you push to `main`, Amplify just builds Next.js and starts hitting the same Convex deployment.
+Pushing to `main` deploys the website, but not the Convex functions. If anything under `convex/` changed, run `npx convex deploy` as well.
+
+## Security rules
+
+- Convex functions can be called by anyone who knows the deployment URL. Every public one must take a `secret` and call `requireSecret` first (`convex/guard.ts`). The server passes `serverSecret()`.
+- Every page under `/admin` must `await requireAdmin()` before it loads anything, and every route under `/api/admin` must check `await isAuthed()`. The check in the admin layout is not enough: a request can ask for a page without its layout.
+- Anything a visitor typed goes through `escapeHtml` before it is put into an HTML email.
+- Public forms, the sign-in and the tracker are limited per IP address, and forms also in total. The limits are in `convex/guard.ts`.
+- `EVALUATION_SECRET` protects the whole database, not only evaluations. The old aivalanche.de site does not send it, so that site can no longer read or write the database. Its forms still send email.
 
 ## Evaluation requests
 
@@ -92,15 +100,16 @@ For a new release, upload the installer, allow its key in the bucket policy, and
 
 ## Data flowing into Convex
 
-| Table | Source |
-|---|---|
-| `waitlist` | `/api/early-access` (home page signup form) |
-| `demoRequests` | `/api/request-demo` |
-| `evaluationCompanies`, `evaluationRegistrations`, `evaluationTrials` | `/api/request-evaluation` and `/admin/evaluations` |
-| `contactSubmissions` | `/api/contact` |
-| `visitors` | `/api/track` via the `<Tracker />` client component on every page |
-| `clicks` | `/api/track` (also Tracker — every click on the public site) |
-| `emails` | `/api/admin/email` — audit log of every admin send |
+| Table                                                                | Source                                                                        |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `waitlist`                                                           | `/api/early-access` (home page signup form)                                   |
+| `demoRequests`                                                       | `/api/request-demo`                                                           |
+| `evaluationCompanies`, `evaluationRegistrations`, `evaluationTrials` | `/api/request-evaluation` and `/admin/evaluations`                            |
+| `contactSubmissions`                                                 | The former contact form. Nothing writes to it now.                            |
+| `rateLimits`                                                         | All of the above, and the admin sign-in. Expired rows are deleted every hour. |
+| `visitors`                                                           | `/api/track` via the `<Tracker />` client component on every page             |
+| `clicks`                                                             | `/api/track` (also Tracker — every click on the public site)                  |
+| `emails`                                                             | `/api/admin/email` — audit log of every admin send                            |
 
 ## Privacy
 

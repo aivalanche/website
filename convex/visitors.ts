@@ -1,8 +1,10 @@
 import { mutation, query } from './_generated/server'
 import { v } from 'convex/values'
+import { requireSecret, withinTrackingLimit } from './guard'
 
 export const record = mutation({
   args: {
+    secret: v.string(),
     path: v.string(),
     ipHash: v.string(),
     ipPrefix: v.string(),
@@ -12,14 +14,17 @@ export const record = mutation({
     city: v.optional(v.string()),
     sessionId: v.optional(v.string()),
   },
-  handler: async (ctx, args) => {
-    await ctx.db.insert('visitors', { ...args, timestamp: Date.now() })
+  handler: async (ctx, { secret, ...visit }) => {
+    requireSecret(secret)
+    if (!(await withinTrackingLimit(ctx, visit.ipHash))) return
+    await ctx.db.insert('visitors', { ...visit, timestamp: Date.now() })
   },
 })
 
 export const recent = query({
-  args: { limit: v.optional(v.number()) },
-  handler: async (ctx, { limit }) => {
+  args: { secret: v.string(), limit: v.optional(v.number()) },
+  handler: async (ctx, { secret, limit }) => {
+    requireSecret(secret)
     return await ctx.db
       .query('visitors')
       .withIndex('by_timestamp')
@@ -29,8 +34,9 @@ export const recent = query({
 })
 
 export const pathStats = query({
-  args: { sinceMs: v.optional(v.number()) },
-  handler: async (ctx, { sinceMs }) => {
+  args: { secret: v.string(), sinceMs: v.optional(v.number()) },
+  handler: async (ctx, { secret, sinceMs }) => {
+    requireSecret(secret)
     const cutoff = sinceMs ?? Date.now() - 1000 * 60 * 60 * 24 * 30
     const rows = await ctx.db
       .query('visitors')
@@ -49,8 +55,9 @@ export const pathStats = query({
 })
 
 export const summary = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { secret: v.string() },
+  handler: async (ctx, { secret }) => {
+    requireSecret(secret)
     const dayMs = 1000 * 60 * 60 * 24
     const now = Date.now()
     const last24 = await ctx.db
@@ -74,8 +81,9 @@ export const summary = query({
 })
 
 export const byPath = query({
-  args: { path: v.string(), limit: v.optional(v.number()) },
-  handler: async (ctx, { path, limit }) => {
+  args: { secret: v.string(), path: v.string(), limit: v.optional(v.number()) },
+  handler: async (ctx, { secret, path, limit }) => {
+    requireSecret(secret)
     return await ctx.db
       .query('visitors')
       .withIndex('by_path', (q) => q.eq('path', path))

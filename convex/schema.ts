@@ -61,6 +61,16 @@ export default defineSchema({
     .index('by_path', ['path'])
     .index('by_timestamp', ['timestamp']),
 
+  // How often one visitor used a form, the sign-in or the tracker recently.
+  // See convex/guard.ts. Rows are deleted within hours of expiring.
+  rateLimits: defineTable({
+    key: v.string(),
+    count: v.number(),
+    resetAt: v.number(),
+  })
+    .index('by_key', ['key'])
+    .index('by_resetAt', ['resetAt']),
+
   // Audit log of every email the admin tool sends.
   emails: defineTable({
     to: v.string(),
@@ -74,8 +84,7 @@ export default defineSchema({
   }).index('by_sentAt', ['sentAt']),
 
   // --- Evaluations (/request-evaluation) ---
-  // Read and written only through convex/evaluations.ts, which requires
-  // EVALUATION_SECRET because these rows hold personal data.
+  // Read and written only through convex/evaluations.ts.
   evaluationCompanies: defineTable({
     name: v.string(),
     nameKey: v.string(),

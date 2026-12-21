@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
  * found a program behind a link would hold the email back.
  */
 export async function POST(request, { params }) {
-  const allowed = await downloadAllowed(params.token)
+  const allowed = await downloadAllowed((await params).token)
   const response = NextResponse.redirect(allowed ? signedInstallerUrl() : `${SITE_URL}/download/unavailable`, 303)
   response.headers.set('Cache-Control', 'no-store')
   response.headers.set('Referrer-Policy', 'no-referrer')

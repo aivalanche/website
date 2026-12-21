@@ -15,14 +15,15 @@ export const metadata = {
 
 /** Where the personal link in the approval email leads. */
 export default async function DownloadPage({ params }) {
+  const { token } = await params
   const [allowed, installer] = await Promise.all([
-    downloadAllowed(params.token),
+    downloadAllowed(token),
     downloadsConfigured() ? installerInfo() : null,
   ])
   if (!allowed) redirect('/download/unavailable')
 
   // People often open the email on a phone, where the installer is of no use.
-  const onWindows = /Windows NT/.test(headers().get('user-agent') || '')
+  const onWindows = /Windows NT/.test((await headers()).get('user-agent') || '')
 
   const details = [
     installer.version && `version ${installer.version}`,
@@ -46,7 +47,7 @@ export default async function DownloadPage({ params }) {
               you want to use Labflow.
             </p>
           )}
-          <DownloadButton action={`/download/${params.token}/file`} quiet={!onWindows} />
+          <DownloadButton action={`/download/${token}/file`} quiet={!onWindows} />
         </div>
       </section>
 

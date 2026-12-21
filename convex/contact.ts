@@ -1,20 +1,12 @@
-import { mutation, query } from './_generated/server'
+import { query } from './_generated/server'
 import { v } from 'convex/values'
+import { requireSecret } from './guard'
 
-export const add = mutation({
-  args: {
-    name: v.string(),
-    email: v.string(),
-    message: v.string(),
-    subject: v.optional(v.string()),
-  },
-  handler: async (ctx, args) => {
-    return await ctx.db.insert('contactSubmissions', { ...args, timestamp: Date.now() })
-  },
-})
-
+/** Messages from the former contact form. */
 export const list = query({
-  args: {},
-  handler: async (ctx) =>
-    ctx.db.query('contactSubmissions').withIndex('by_timestamp').order('desc').collect(),
+  args: { secret: v.string() },
+  handler: async (ctx, { secret }) => {
+    requireSecret(secret)
+    return await ctx.db.query('contactSubmissions').withIndex('by_timestamp').order('desc').collect()
+  },
 })

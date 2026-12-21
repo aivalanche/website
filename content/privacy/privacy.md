@@ -2,7 +2,7 @@
 title: Privacy Policy
 ---
 
-Last updated: 16 December 2026
+Last updated: 21 December 2026
 
 ## Who is responsible
 
@@ -23,6 +23,8 @@ We also keep our own visitor statistics. For each visit we record:
 We do not store your full IP address. A random number links the pages of one visit together. It exists only while the page is open, and nothing is saved on your device for these statistics.
 
 We use the statistics to improve the website. We do not use them for advertising or sell them. The legal basis is our legitimate interest in understanding how the website is used (Art. 6(1)(f) GDPR).
+
+To stop spam and attacks, we also count how often a scrambled code made from an IP address uses our forms, sign-in page and statistics. We delete each count within a day. The legal basis is our legitimate interest in keeping the website secure (Art. 6(1)(f) GDPR).
 
 We set no cookies for visitors. The only cookie on this website keeps our own staff signed in to the administration area.
 

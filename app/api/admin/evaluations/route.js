@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { ConvexError } from 'convex/values'
 import { isAuthed } from '@/lib/admin/auth'
-import { convex } from '@/lib/convex'
+import { convex, serverSecret } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
 import { emailApplicant } from '@/lib/evaluation/emails'
 
@@ -24,12 +24,12 @@ const RESENDABLE = ['received', 'repeat', 'approved', 'joined', 'rejected']
 const TRIAL_LINK = /^https:\/\/[^\s/]+\/i\/[a-f0-9]{32}$/
 
 export async function POST(request) {
-  if (!isAuthed()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!(await isAuthed())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const body = await request.json().catch(() => null)
   const { action, id } = body || {}
   if (typeof id !== 'string') return NextResponse.json({ error: 'id required' }, { status: 400 })
-  const secret = process.env.EVALUATION_SECRET || ''
+  const secret = serverSecret()
 
   if (action === 'resend' && RESENDABLE.includes(body.template)) {
     const { ok, downloadUrl } = await emailApplicant(id, body.template)
