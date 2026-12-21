@@ -79,13 +79,6 @@ export const seoRoutes = [
     priority: 0.7,
   },
   {
-    path: '/reddit-monitor',
-    title: 'Reddit Monitor',
-    description: 'AI-gestuetztes Monitoring fuer Reddit, Hacker News und Lobsters.',
-    changeFrequency: 'weekly',
-    priority: 0.75,
-  },
-  {
     path: '/privacy',
     title: 'Datenschutz',
     description: 'Datenschutzrichtlinie fuer AIvalanche.',

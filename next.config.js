@@ -5,7 +5,6 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
-  "frame-src 'self' https://www.youtube.com", // The video on /reddit-monitor.
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
