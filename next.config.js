@@ -38,7 +38,6 @@ const nextConfig = {
         '/docs',
         '/changelog',
         '/openclaw',
-        '/reddit-monitor',
       ].map((source) => ({
         source,
         destination: '/',
