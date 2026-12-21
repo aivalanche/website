@@ -1,14 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Check } from 'lucide-react'
 
 export default function WaitlistEmailForm() {
+  const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
 
-  async function submit(event) {
-    event.preventDefault()
-    const email = new FormData(event.currentTarget).get('email')
+  const submit = async (e) => {
+    e.preventDefault()
+    if (!email.includes('@')) {
+      setStatus('error')
+      return
+    }
     setStatus('sending')
     try {
       const res = await fetch('/api/early-access', {
@@ -16,39 +19,35 @@ export default function WaitlistEmailForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, locale: 'en' }),
       })
-      setStatus(res.ok ? 'success' : 'error')
+      if (!res.ok) throw new Error('failed')
+      setStatus('success')
+      setEmail('')
     } catch {
       setStatus('error')
     }
   }
 
   return (
-    <div aria-live="polite">
-      {status === 'success' ? (
-        <p className="lf-confirmed">
-          <Check aria-hidden /> You’re on the list. We’ll be in touch by email.
-        </p>
-      ) : (
-        <form onSubmit={submit} className="lf-signup">
-          <input
-            type="email"
-            autoComplete="email"
-            name="email"
-            required
-            placeholder="you@lab.com"
-            aria-label="Email address"
-            disabled={status === 'sending'}
-          />
-          <button type="submit" disabled={status === 'sending'} className="btn orange">
-            {status === 'sending' ? 'Sending…' : 'Get early access'} <ArrowRight size={18} aria-hidden />
-          </button>
-          {status === 'error' && (
-            <p>
-              We couldn’t save your email. Please try again or <a href="/contact">contact us</a>.
-            </p>
-          )}
-        </form>
-      )}
-    </div>
+    <form onSubmit={submit} className="lf-signup">
+      <input
+        type="email"
+        required
+        placeholder="you@lab.edu"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        disabled={status === 'sending'}
+        aria-label="Email"
+      />
+      <button type="submit" disabled={status === 'sending'} className="btn orange">
+        {status === 'sending' ? 'Sending…' : 'Get early access'} <span className="arr">→</span>
+      </button>
+      <div className="lf-signup-status mono upp">
+        {status === 'success' && <span className="ok">✓ On the list — we&apos;ll be in touch.</span>}
+        {status === 'error' && <span className="err">Couldn&apos;t register — try again or book a walkthrough.</span>}
+        {status !== 'success' && status !== 'error' && (
+          <span className="hint">NO CARD · DOWNLOAD IS 32 MB · WORKS OFFLINE</span>
+        )}
+      </div>
+    </form>
   )
 }

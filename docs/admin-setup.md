@@ -76,4 +76,4 @@ Convex itself has nothing to deploy — it already runs in its own cloud. When y
 
 ## This branch
 
-`aivalanche-legacy` serves www.aivalanche.de: the website as it was before Tree-Eqs, with the security fixes of December 2026. It shares its database with www.tree-eqs.com. The Convex functions belong to the `main` branch; `convex/` here is a copy, so never run `npx convex deploy` from this branch. The security rules are in this file on `main`.
+`aivalanche-legacy` serves www.aivalanche.de: the website as it was in May 2026 (commit 72d6cbd), with the security fixes of December 2026. It shares its database with www.tree-eqs.com. The Convex functions belong to the `main` branch; `convex/` here is a copy, so never run `npx convex deploy` from this branch. The security rules are in this file on `main`.

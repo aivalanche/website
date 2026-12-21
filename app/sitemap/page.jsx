@@ -7,7 +7,7 @@ const siteUrl = 'https://www.aivalanche.de'
 
 export const metadata = {
   title: 'Sitemap | Labflow',
-  description: 'Find the Labflow homepage, demo booking form and legal information.',
+  description: 'Index of every public Labflow page — product, OpenClaw integration, demo request, legal documents.',
   alternates: {
     canonical: '/sitemap',
   },
@@ -28,7 +28,9 @@ function RouteList({ routes }) {
             <h3>{route.title}</h3>
             <p>{route.description}</p>
           </div>
-          <Link href={route.path}>{route.path === '/' ? siteUrl : `${siteUrl}${route.path}`} →</Link>
+          <Link href={route.path}>
+            {route.path === '/' ? siteUrl : `${siteUrl}${route.path}`} →
+          </Link>
         </li>
       ))}
     </ul>
@@ -37,7 +39,8 @@ function RouteList({ routes }) {
 
 export default function SitemapPage() {
   const legalPaths = new Set(['/privacy', '/terms', '/impressum'])
-  const mainRoutes = seoRoutes.filter((route) => !legalPaths.has(route.path))
+  const nonListingPaths = new Set(['/sitemap'])
+  const mainRoutes = seoRoutes.filter((route) => !legalPaths.has(route.path) && !nonListingPaths.has(route.path))
   const legalRoutes = seoRoutes.filter((route) => legalPaths.has(route.path))
 
   return (
@@ -46,8 +49,19 @@ export default function SitemapPage() {
 
       <section className="lf-page-hero">
         <div className="container">
+          <div className="meta-row">
+            <div className="cell">INDEX · LF-MAP</div>
+            <div className="cell">{seoRoutes.length} ROUTES</div>
+            <div className="cell" />
+            <div className="cell" style={{ justifyContent: 'flex-end' }}>
+              MACHINE INDEX · /sitemap.xml
+            </div>
+          </div>
           <div className="lf-eyebrow">SITEMAP / DIRECTORY</div>
-          <h1 className="lf-h1 medium">Explore Labflow.</h1>
+          <h1 className="lf-h1 medium">Every Labflow page, one screen.</h1>
+          <p className="lf-lede">
+            Pick a destination. Crawlers can also fetch the machine-readable variant at <code>/sitemap.xml</code>.
+          </p>
         </div>
       </section>
 
@@ -65,7 +79,9 @@ export default function SitemapPage() {
             <h3 className="lf-h3">Technical sitemap</h3>
             <p style={{ color: 'var(--ink-2)' }}>
               The machine-readable sitemap is available at{' '}
-              <Link href="/sitemap.xml" style={{ color: 'var(--orange)', borderBottom: '1px solid var(--orange)' }}>
+              <Link
+                href="/sitemap.xml"
+                style={{ color: 'var(--orange)', borderBottom: '1px solid var(--orange)' }}>
                 /sitemap.xml
               </Link>
               .

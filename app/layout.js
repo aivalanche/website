@@ -3,15 +3,14 @@ import Providers from '@/utils/providers'
 import { Archivo, JetBrains_Mono } from 'next/font/google'
 import Tracker from '@/components/labflow/Tracker'
 import './globals.css'
-import '@/scss/theme.scss'
 import './labflow.css'
-import './home.css'
+import '@/scss/theme.scss'
 
 const siteUrl = 'https://www.aivalanche.de'
 const siteName = 'Labflow'
-const defaultTitle = 'Labflow — AI for electronic test and measurement'
+const defaultTitle = 'Labflow — The AI agent that talks to your lab instruments'
 const defaultDescription =
-  'Describe a test in plain English. Labflow controls your lab instruments, runs measurements, plots results and writes a report.'
+  'Labflow is the AI agent for electronic test & measurement. Drive oscilloscopes, source-measure units (Keithley, Keysight), function generators, power supplies, DMMs and DAQs with natural language — SCPI and VISA underneath, human-in-the-loop safety on top, signed reports out the other side.'
 const defaultOgImage = '/images/labflow-control-diagram-generated.webp'
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
@@ -36,7 +35,30 @@ export const metadata = {
     template: '%s · Labflow',
   },
   description: defaultDescription,
-  keywords: ['Labflow', 'electronic test and measurement', 'lab automation', 'instrument control software'],
+  keywords: [
+    'AI agent for lab instruments',
+    'AI for oscilloscope',
+    'AI for Keithley SMU',
+    'AI for function generator',
+    'natural language SCPI',
+    'LLM lab automation',
+    'agentic lab automation',
+    'electronics lab automation',
+    'PyVISA AI agent',
+    'SCPI automation',
+    'VISA automation',
+    'test and measurement automation',
+    'Keithley 2400 automation',
+    'Tektronix MSO64 automation',
+    'Keysight oscilloscope automation',
+    'Rigol DG1022Z automation',
+    'instrument control software',
+    'lab report automation',
+    'SMU automation',
+    'DAQ automation',
+    'power supply automation',
+    'Labflow',
+  ],
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: '/',
@@ -62,7 +84,7 @@ export const metadata = {
         url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: 'Labflow connects to multiple electronic test instruments',
+        alt: 'Labflow — agentic control plane wiring lab instruments to one AI agent',
       },
     ],
   },
@@ -90,7 +112,7 @@ export const metadata = {
       { url: '/icons/labflow-32.png', sizes: '32x32', type: 'image/png' },
       { url: '/icons/labflow-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/labflow-512.png', sizes: '512x512', type: 'image/png' },
-      { url: '/images/labflow-icon.svg', type: 'image/svg+xml' },
+      { url: '/images/logo_svg_black.svg', type: 'image/svg+xml' },
     ],
     shortcut: '/favicon.ico',
     apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
@@ -103,7 +125,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'light',
-  themeColor: '#f9f9f6',
+  themeColor: '#ff4d12',
 }
 
 export default function RootLayout({ children }) {
@@ -134,7 +156,30 @@ export default function RootLayout({ children }) {
             availableLanguage: ['en-US'],
           },
         ],
-        knowsAbout: ['Electronic test and measurement', 'Laboratory automation'],
+        knowsAbout: [
+          'AI agent for electronic test and measurement',
+          'Oscilloscope automation',
+          'Source-measure unit automation',
+          'Function generator automation',
+          'Power supply automation',
+          'Digital multimeter automation',
+          'Data acquisition automation',
+          'SCPI',
+          'VISA',
+          'IVI',
+          'PyVISA',
+          'GPIB',
+          'USBTMC',
+          'LXI',
+          'Keithley',
+          'Keysight',
+          'Tektronix',
+          'Rigol',
+          'Rohde & Schwarz',
+          'Siglent',
+          'Fluke',
+          'National Instruments',
+        ],
       },
       {
         '@type': 'WebSite',
@@ -146,6 +191,14 @@ export default function RootLayout({ children }) {
           '@id': organizationId,
         },
         inLanguage: 'en-US',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${siteUrl}/docs?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
       },
       {
         '@type': 'SoftwareApplication',
@@ -159,7 +212,31 @@ export default function RootLayout({ children }) {
         provider: { '@id': organizationId },
         publisher: { '@id': organizationId },
         inLanguage: 'en-US',
-        featureList: ['Describe tests in plain English', 'Run measurements', 'Plot results', 'Generate reports'],
+        keywords:
+          'AI agent for lab instruments, natural-language SCPI, oscilloscope automation, Keithley SMU automation, function generator automation, PSU automation, DMM automation, DAQ automation, PyVISA AI, agentic lab automation, electronics test and measurement, Labflow',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          description: 'One-week free guided trial on a single bench. Engineer-led onboarding included.',
+          url: `${siteUrl}/request-demo`,
+          eligibleDuration: {
+            '@type': 'QuantitativeValue',
+            value: 7,
+            unitCode: 'DAY',
+          },
+        },
+        featureList: [
+          'Natural-language protocols compiled to SCPI / VISA / IVI',
+          'Drivers for 42 instruments across 11 vendors (Keithley, Keysight, Tektronix, Rigol, R&S, Siglent, Fluke, NI, B&K Precision, Chroma, Anritsu)',
+          'Multi-instrument choreography across SMU, scope, function generator, PSU, DMM and DAQ',
+          'Auto-discovery on GPIB, USBTMC, LAN (LXI / VXI-11 / HiSLIP) and serial',
+          'Human-in-the-loop safety with dual-sign approvals and hardware auto-shutdown',
+          'Live waveform reasoning — anomalies flagged in plain English with the matching trace segment',
+          'Signed, reproducible session manifests with byte-identical replay',
+          'Publication-ready reports in PDF, HTML, Markdown and LaTeX',
+        ],
       },
     ],
   }
@@ -183,8 +260,8 @@ export default function RootLayout({ children }) {
       <body
         className={cn('relative overflow-x-hidden text-base antialiased', archivo.variable, jetbrainsMono.variable)}
         style={{
-          backgroundColor: '#f9f9f6',
-          color: '#141412',
+          backgroundColor: '#ececea',
+          color: '#0c0c0c',
           fontFamily: 'var(--font-archivo), system-ui, -apple-system, Segoe UI, sans-serif',
         }}>
         <Providers>

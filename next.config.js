@@ -5,6 +5,7 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
+  "frame-src 'self' https://www.youtube.com", // The video on /reddit-monitor.
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -21,17 +22,6 @@ const nextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false, // Remove the X-Powered-By header for security
-  async redirects() {
-    return [
-      { source: '/pricing', destination: '/request-demo', permanent: false },
-      { source: '/contact', destination: '/request-demo', permanent: false },
-      ...['/product', '/instruments', '/agents', '/protocols', '/docs', '/changelog', '/openclaw'].map((source) => ({
-        source,
-        destination: '/',
-        permanent: false,
-      })),
-    ]
-  },
   headers: async () => {
     return [
       {

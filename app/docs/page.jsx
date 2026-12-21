@@ -4,8 +4,9 @@ import SecondaryNavbar from '@/components/navbar/SecondaryNavbar'
 import { pageMetadata, breadcrumbSchema } from '../seo'
 
 export const metadata = pageMetadata({
-  title: 'Getting started',
-  description: 'Plan a guided trial, connect your first instrument and explore deployment options for your team.',
+  title: 'Docs — How Labflow lands in your lab · Labflow',
+  description:
+    'How Labflow is deployed in an enterprise lab. Bench audit, pilot bench, safety policy, operator training, org rollout. Deployment modes (managed cloud, VPC, self-hosted, air-gapped), security & compliance (SOC-2, SSO, SCIM, audit log), and the protocol DSL / SCPI cookbook / SDK your team gets after rollout.',
   path: '/docs',
   keywords: [
     'Labflow deployment',
@@ -28,29 +29,29 @@ const quickStart = [
   {
     n: '01',
     h: 'Book a 20-minute call',
-    p: 'Bring your instrument models and a test you want to run. We’ll check which connections and drivers you need.',
+    p: 'Tell us what bench you run. We confirm transports (GPIB / USBTMC / LAN / Serial) and the instruments we already have drivers for.',
   },
   {
     n: '02',
-    h: 'Prepare your workspace',
+    h: 'We provision your workspace',
     p: 'A Labflow engineer prepares a sandbox tuned to your instruments. No agent code runs on your bench until you say so.',
   },
   {
     n: '03',
-    h: 'Connect your first instrument',
-    p: 'Share your screen with an engineer, check your instrument settings and run a measurement together.',
+    h: 'We pair on your bench',
+    p: 'Screen-share with a Labflow engineer. We connect to one instrument, validate the safety policy, and dictate a sweep together.',
   },
   {
     n: '04',
-    h: 'Review your first report',
-    p: 'Check the plots and raw measurements. Save the test so you can run it again and compare results.',
+    h: 'You walk away with a signed report',
+    p: 'A reproducible session manifest, a PDF lab notebook, and a path to rolling Labflow out to the rest of the bay.',
   },
 ]
 
 const sections = [
   {
     eyebrow: 'DEPLOYMENT',
-    title: 'Setting up a team',
+    title: 'How Labflow lands in your lab',
     rows: [
       {
         h: 'Bench audit',
@@ -147,7 +148,7 @@ const sections = [
       },
       {
         h: 'SSO & SCIM',
-        p: 'SAML 2.0 and OIDC for SSO, SCIM 2.0 for provisioning. Available on Enterprise.',
+        p: 'SAML 2.0 and OIDC for SSO, SCIM 2.0 for provisioning. Lab and Enterprise tiers.',
         tag: 'identity',
       },
       {
@@ -177,15 +178,24 @@ export default function DocsPage() {
 
       <section className="lf-page-hero">
         <div className="container">
-          <div className="lf-eyebrow">DOCS</div>
-          <h1 className="lf-h1">Getting started with Labflow.</h1>
+          <div className="meta-row">
+            <div className="cell">SECTION · LF-DOC</div>
+            <div className="cell">VERSION · v4.2.1</div>
+            <div className="cell">PROTOCOL · SCPI / VISA</div>
+            <div className="cell" style={{ justifyContent: 'flex-end' }}>
+              UPDATED · 2026-05-08
+            </div>
+          </div>
+          <div className="lf-eyebrow">05 / DOCS</div>
+          <h1 className="lf-h1">How Labflow lands in your lab.</h1>
           <p className="lf-lede">
-            Start with a guided trial on one bench. A Labflow engineer will help you connect your equipment, run a test
-            and review the results.
+            Labflow is an enterprise rollout, not a download. This page walks through how the deployment actually works
+            — from the first call to a signed report on your bench — and the reference your team gets once you&apos;re
+            live. The fastest path to evaluating it is to call us.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 6 }}>
             <Link className="btn solid" href="/request-demo">
-              Book a demo <span className="arr">→</span>
+              Book a discovery call <span className="arr">→</span>
             </Link>
             <Link className="btn" href="/contact">
               Talk to engineering
@@ -197,19 +207,76 @@ export default function DocsPage() {
       <section className="lf-page">
         <div className="container">
           <div className="lf-eyebrow">QUICKSTART</div>
-          <h2 className="lf-h2">Your first measurement</h2>
-          <div className="lf-row-list">
-            {quickStart.map((step) => (
-              <div key={step.n}>
-                <div>
-                  <h3>{step.h}</h3>
-                  <p>{step.p}</p>
+          <h2 className="lf-h2">Five minutes to first sweep.</h2>
+          <p className="lf-lede" style={{ maxWidth: '60ch' }}>
+            Labflow is a guided enterprise rollout, not a curl-pipe-to-shell. A real engineer pairs with you on the
+            first sweep — from booking the call to a signed report is under a week.
+          </p>
+
+          <div
+            style={{
+              marginTop: 24,
+              border: '1px solid var(--ink)',
+              background: 'var(--panel-2)',
+              color: '#e8e8e4',
+            }}>
+            {quickStart.map((q, i) => (
+              <div
+                key={q.n}
+                data-mobile-stack="true"
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '80px 1fr 1.6fr',
+                  borderTop: i === 0 ? '0' : '1px solid #2a2a28',
+                  alignItems: 'stretch',
+                }}>
+                <div
+                  className="mono"
+                  style={{
+                    padding: '20px 18px',
+                    color: 'var(--orange)',
+                    fontSize: 12,
+                    letterSpacing: '.14em',
+                    borderRight: '1px solid #2a2a28',
+                  }}>
+                  {q.n}
+                </div>
+                <div
+                  style={{
+                    padding: '20px 18px',
+                    borderRight: '1px solid #2a2a28',
+                    color: '#fff',
+                    fontWeight: 700,
+                    fontSize: 16,
+                    letterSpacing: '-.005em',
+                    textTransform: 'uppercase',
+                  }}>
+                  {q.h}
+                </div>
+                <div
+                  style={{
+                    padding: '20px 22px',
+                    color: '#cfcfca',
+                    fontSize: 13.5,
+                    lineHeight: 1.6,
+                  }}>
+                  {q.p}
                 </div>
               </div>
             ))}
           </div>
+
+          <div style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <Link className="btn solid" href="/request-demo">
+              Book the call <span className="arr">→</span>
+            </Link>
+            <Link className="btn" href="/contact">
+              Talk to engineering
+            </Link>
+          </div>
         </div>
       </section>
+
       {sections.map((sec, idx) => (
         <section
           key={sec.title}
@@ -252,17 +319,46 @@ export default function DocsPage() {
 
       <section className="lf-page" style={{ borderTop: '1px solid var(--line)' }}>
         <div className="container">
-          <h2 className="lf-h2">Plan your first test</h2>
-          <div className="lf-actions">
-            <Link className="btn solid" href="/instruments">
-              Find an instrument
-            </Link>
-            <Link className="btn" href="/protocols">
-              See test examples
-            </Link>
+          <div className="lf-grid-3">
+            <div className="lf-card">
+              <h3>Driver matrix</h3>
+              <p>42 drivers across 11 vendors. We confirm which of yours are covered on the discovery call.</p>
+              <div style={{ marginTop: 18 }}>
+                <Link className="btn" href="/instruments">
+                  See drivers
+                </Link>
+              </div>
+            </div>
+            <div className="lf-card">
+              <h3>Protocol library</h3>
+              <p>
+                Battle-tested protocols Labflow ships with — transfer curves, PSRR sweeps, step responses, burn-ins.
+              </p>
+              <div style={{ marginTop: 18 }}>
+                <Link className="btn" href="/protocols">
+                  See protocols
+                </Link>
+              </div>
+            </div>
+            <div className="lf-card-orange lf-card">
+              <h3>Ready to evaluate?</h3>
+              <p>
+                Labflow is an enterprise rollout. The fastest way to test it on your bench is to call us — we&apos;ll
+                pair on a real instrument inside a week.
+              </p>
+              <div style={{ marginTop: 18, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <Link className="btn" href="/request-demo" style={{ borderColor: '#fff', color: '#fff' }}>
+                  Book the call <span className="arr">→</span>
+                </Link>
+                <Link className="btn" href="/contact" style={{ borderColor: '#fff', color: '#fff' }}>
+                  Email us
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
       <Footer />
     </div>
   )
