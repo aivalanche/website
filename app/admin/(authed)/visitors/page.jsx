@@ -1,17 +1,20 @@
-import { convex } from '@/lib/convex'
+import { requireAdmin } from '@/lib/admin/auth'
+import { convex, serverSecret } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
 
 export const dynamic = 'force-dynamic'
 
 export default async function VisitorsPage() {
+  await requireAdmin()
   let visitors = []
   let pathStats = []
   let error = null
   try {
     const client = convex()
+    const secret = serverSecret()
     ;[visitors, pathStats] = await Promise.all([
-      client.query(api.visitors.recent, { limit: 300 }),
-      client.query(api.visitors.pathStats, {}),
+      client.query(api.visitors.recent, { secret, limit: 300 }),
+      client.query(api.visitors.pathStats, { secret }),
     ])
   } catch (e) {
     error = e?.message

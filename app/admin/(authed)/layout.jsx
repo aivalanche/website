@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { isAuthed } from '@/lib/admin/auth'
+import { requireAdmin } from '@/lib/admin/auth'
 import LogoutButton from './LogoutButton'
 
 export const metadata = {
@@ -8,8 +7,8 @@ export const metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function AdminLayout({ children }) {
-  if (!isAuthed()) redirect('/admin/login')
+export default async function AdminLayout({ children }) {
+  await requireAdmin()
   return (
     <div className="lf-root">
       <div className="utility">

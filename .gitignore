@@ -44,3 +44,6 @@ next-env.d.ts
 
 # Convex local state (not the generated stubs we commit, just the runtime cache)
 .convex/
+
+# Old signups with real email addresses. This repository is public.
+/data/waitlist.json

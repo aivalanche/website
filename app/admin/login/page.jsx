@@ -7,8 +7,8 @@ export const metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function LoginPage() {
-  if (isAuthed()) redirect('/admin')
+export default async function LoginPage() {
+  if (await isAuthed()) redirect('/admin')
   return (
     <div className="lf-root">
       <section

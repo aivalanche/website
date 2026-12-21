@@ -1,8 +1,10 @@
 import { mutation, query } from './_generated/server'
 import { v } from 'convex/values'
+import { requireSecret } from './guard'
 
 export const record = mutation({
   args: {
+    secret: v.string(),
     to: v.string(),
     subject: v.string(),
     body: v.string(),
@@ -11,14 +13,16 @@ export const record = mutation({
     audienceSize: v.optional(v.number()),
     sentBy: v.optional(v.string()),
   },
-  handler: async (ctx, args) => {
-    await ctx.db.insert('emails', { ...args, sentAt: Date.now() })
+  handler: async (ctx, { secret, ...email }) => {
+    requireSecret(secret)
+    await ctx.db.insert('emails', { ...email, sentAt: Date.now() })
   },
 })
 
 export const recent = query({
-  args: { limit: v.optional(v.number()) },
-  handler: async (ctx, { limit }) => {
+  args: { secret: v.string(), limit: v.optional(v.number()) },
+  handler: async (ctx, { secret, limit }) => {
+    requireSecret(secret)
     return await ctx.db
       .query('emails')
       .withIndex('by_sentAt')

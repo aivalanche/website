@@ -1,19 +1,24 @@
-import { convex } from '@/lib/convex'
+import { requireAdmin } from '@/lib/admin/auth'
+import { convex, serverSecret } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
 import HeatmapView from './HeatmapView'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HeatmapPage({ searchParams }) {
-  const path = (searchParams?.path && String(searchParams.path)) || '/'
+  await requireAdmin()
+  const requested = (await searchParams).path
+  // The page is shown in a frame, so accept only addresses on this website.
+  const path = typeof requested === 'string' && /^\/(?![\\/])/.test(requested) ? requested : '/'
   let paths = []
   let clicks = []
   let error = null
   try {
     const client = convex()
+    const secret = serverSecret()
     ;[paths, clicks] = await Promise.all([
-      client.query(api.clicks.distinctPaths, {}),
-      client.query(api.clicks.byPath, { path, limit: 5000 }),
+      client.query(api.clicks.distinctPaths, { secret }),
+      client.query(api.clicks.byPath, { secret, path, limit: 5000 }),
     ])
   } catch (e) {
     error = e?.message

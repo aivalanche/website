@@ -8,15 +8,16 @@ export default function RequestDemo() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    const form = e.currentTarget
     setStatus('sending')
 
     try {
       const formData = {
-        name: e.target.username.value,
-        companyName: e.target.companyname.value,
-        contactNumber: e.target.contactno.value,
-        email: e.target.email.value,
-        message: e.target.message.value,
+        name: form.username.value,
+        companyName: form.companyname.value,
+        contactNumber: form.contactno.value,
+        email: form.email.value,
+        message: form.message.value,
       }
 
       const response = await fetch('/api/request-demo', {
@@ -25,19 +26,12 @@ export default function RequestDemo() {
         body: JSON.stringify(formData),
       })
 
-      const data = await response.json()
-
       if (!response.ok) {
-        setStatus('error')
+        setStatus(response.status === 429 ? 'limited' : 'error')
         return
       }
-
-      if (data.details?.failed?.length > 0) {
-        setStatus('partial')
-      } else {
-        setStatus('success')
-        e.target.reset()
-      }
+      setStatus('success')
+      form.reset()
     } catch {
       setStatus('error')
     }
@@ -67,6 +61,7 @@ export default function RequestDemo() {
                   type="text"
                   name="username"
                   id="username"
+                  maxLength={120}
                   autoComplete="name"
                   required
                   placeholder="Marina Hernandez"
@@ -79,6 +74,7 @@ export default function RequestDemo() {
                   type="text"
                   name="companyname"
                   id="companyname"
+                  maxLength={120}
                   autoComplete="organization"
                   required
                   placeholder="NanoVolt Labs"
@@ -94,6 +90,7 @@ export default function RequestDemo() {
                   type="tel"
                   name="contactno"
                   id="contactno"
+                  maxLength={40}
                   autoComplete="tel"
                   required
                   placeholder="+1 415 555 0102"
@@ -106,6 +103,7 @@ export default function RequestDemo() {
                   type="email"
                   name="email"
                   id="email"
+                  maxLength={254}
                   autoComplete="email"
                   required
                   placeholder="m.hernandez@nanovolt.io"
@@ -119,6 +117,7 @@ export default function RequestDemo() {
                 className="lf-textarea"
                 name="message"
                 id="message"
+                maxLength={5000}
                 required
                 rows="4"
                 placeholder="We use a Keithley 2400 to test transistors and want to automate our measurements."
@@ -134,8 +133,10 @@ export default function RequestDemo() {
                   ✓ Request received — we&apos;ll be in touch within a business day.
                 </span>
               )}
-              {status === 'partial' && (
-                <span className="lf-form-msg warn">We received your request. The team will follow up by email.</span>
+              {status === 'limited' && (
+                <span className="lf-form-msg err">
+                  We received several requests. Try again in an hour, or email support@aivalanche.de.
+                </span>
               )}
               {status === 'error' && (
                 <span className="lf-form-msg err">Couldn&apos;t submit. Try again or email support@aivalanche.de.</span>

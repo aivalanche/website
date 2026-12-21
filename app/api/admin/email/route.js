@@ -1,30 +1,26 @@
 import { NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
-import { isAuthed } from '@/lib/admin/auth'
-import { convex } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
+import { isAuthed } from '@/lib/admin/auth'
+import { convex, serverSecret } from '@/lib/convex'
+import { mailer } from '@/lib/mailer'
 
 export async function POST(request) {
-  if (!isAuthed()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!(await isAuthed())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  let body
-  try {
-    body = await request.json()
-  } catch {
-    return NextResponse.json({ error: 'Invalid body' }, { status: 400 })
-  }
-  const { to, subject, body: html, mode } = body || {}
-  if (!subject || !html) {
+  const input = await request.json().catch(() => null)
+  const { to, subject, body: html, mode } = input || {}
+  if (typeof subject !== 'string' || typeof html !== 'string' || !subject || !html) {
     return NextResponse.json({ error: 'subject and body required' }, { status: 400 })
   }
 
+  const client = convex()
+  const secret = serverSecret()
+
   // Resolve recipient list.
-  let recipients = []
+  let recipients
   if (mode === 'broadcast-waitlist') {
     try {
-      const client = convex()
-      const entries = await client.query(api.waitlist.list, {})
-      recipients = entries.map((e) => e.email)
+      recipients = (await client.query(api.waitlist.list, { secret })).map((entry) => entry.email)
     } catch (e) {
       return NextResponse.json({ error: 'Could not load waitlist: ' + e?.message }, { status: 500 })
     }
@@ -38,56 +34,38 @@ export async function POST(request) {
     return NextResponse.json({ error: 'No recipients resolved' }, { status: 400 })
   }
 
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    return NextResponse.json({ error: 'SMTP_USER / SMTP_PASS not configured' }, { status: 500 })
+  let transporter
+  try {
+    transporter = mailer()
+  } catch (e) {
+    return NextResponse.json({ error: e.message }, { status: 500 })
   }
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'email-smtp.us-east-1.amazonaws.com',
-    port: parseInt(process.env.SMTP_PORT || '465'),
-    secure: true,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-  })
 
-  const from = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER
-
-  const results = { successful: [], failed: [] }
+  const successful = []
+  const failed = []
   for (const recipient of recipients) {
+    let error
     try {
-      await transporter.sendMail({ from, to: recipient, subject, html })
-      results.successful.push(recipient)
-      try {
-        await convex().mutation(api.emails.record, {
-          to: recipient,
-          subject,
-          body: html,
-          success: true,
-          audienceSize: recipients.length,
-          sentBy: 'admin',
-        })
-      } catch {
-        /* audit-log write failed — don't fail the send because of it */
-      }
+      await transporter.sendMail({ to: recipient, subject, html })
+      successful.push(recipient)
     } catch (e) {
-      results.failed.push({ recipient, error: e?.message })
-      try {
-        await convex().mutation(api.emails.record, {
-          to: recipient,
-          subject,
-          body: html,
-          success: false,
-          error: e?.message,
-          audienceSize: recipients.length,
-          sentBy: 'admin',
-        })
-      } catch {
-        /* audit-log write failed — don't fail the send because of it */
-      }
+      error = e?.message || 'Unknown error'
+      failed.push({ recipient, error })
     }
+    // A failed audit-log write must not look like a failed send.
+    await client
+      .mutation(api.emails.record, {
+        secret,
+        to: recipient,
+        subject,
+        body: html,
+        success: !error,
+        error,
+        audienceSize: recipients.length,
+        sentBy: 'admin',
+      })
+      .catch((e) => console.error('[admin] could not record email:', e?.message))
   }
 
-  return NextResponse.json({
-    sent: results.successful.length,
-    failed: results.failed,
-    recipients: results.successful,
-  })
+  return NextResponse.json({ sent: successful.length, failed, recipients: successful })
 }

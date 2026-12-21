@@ -1,4 +1,5 @@
-import { convex } from '@/lib/convex'
+import { requireAdmin } from '@/lib/admin/auth'
+import { convex, serverSecret } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
 import EmailForm from './EmailForm'
 
@@ -7,9 +8,10 @@ export const dynamic = 'force-dynamic'
 async function loadAudience() {
   try {
     const client = convex()
+    const secret = serverSecret()
     const [waitlist, demos] = await Promise.all([
-      client.query(api.waitlist.list, {}),
-      client.query(api.demoRequests.list, {}),
+      client.query(api.waitlist.list, { secret }),
+      client.query(api.demoRequests.list, { secret }),
     ])
     return {
       waitlist: waitlist.map((e) => ({ email: e.email, source: 'waitlist', meta: e.locale || '' })),
@@ -21,6 +23,7 @@ async function loadAudience() {
 }
 
 export default async function EmailPage() {
+  await requireAdmin()
   const data = await loadAudience()
   if (data.error) {
     return (

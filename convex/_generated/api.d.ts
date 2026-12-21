@@ -9,9 +9,14 @@
  */
 
 import type * as clicks from "../clicks.js";
+import type * as companyMatch from "../companyMatch.js";
 import type * as contact from "../contact.js";
+import type * as crons from "../crons.js";
 import type * as demoRequests from "../demoRequests.js";
 import type * as emails from "../emails.js";
+import type * as evaluations from "../evaluations.js";
+import type * as guard from "../guard.js";
+import type * as rateLimits from "../rateLimits.js";
 import type * as visitors from "../visitors.js";
 import type * as waitlist from "../waitlist.js";
 
@@ -23,9 +28,14 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   clicks: typeof clicks;
+  companyMatch: typeof companyMatch;
   contact: typeof contact;
+  crons: typeof crons;
   demoRequests: typeof demoRequests;
   emails: typeof emails;
+  evaluations: typeof evaluations;
+  guard: typeof guard;
+  rateLimits: typeof rateLimits;
   visitors: typeof visitors;
   waitlist: typeof waitlist;
 }>;

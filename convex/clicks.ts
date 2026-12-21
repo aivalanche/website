@@ -1,8 +1,11 @@
 import { mutation, query } from './_generated/server'
 import { v } from 'convex/values'
+import { requireSecret, withinTrackingLimit } from './guard'
 
 export const record = mutation({
   args: {
+    secret: v.string(),
+    ipHash: v.string(),
     path: v.string(),
     x: v.number(),
     y: v.number(),
@@ -11,14 +14,22 @@ export const record = mutation({
     pageHeight: v.number(),
     sessionId: v.string(),
   },
-  handler: async (ctx, args) => {
-    await ctx.db.insert('clicks', { ...args, timestamp: Date.now() })
+  handler: async (ctx, { secret, ipHash, ...click }) => {
+    requireSecret(secret)
+    if (!(await withinTrackingLimit(ctx, ipHash))) return
+    await ctx.db.insert('clicks', { ...click, timestamp: Date.now() })
   },
 })
 
 export const byPath = query({
-  args: { path: v.string(), sinceMs: v.optional(v.number()), limit: v.optional(v.number()) },
-  handler: async (ctx, { path, sinceMs, limit }) => {
+  args: {
+    secret: v.string(),
+    path: v.string(),
+    sinceMs: v.optional(v.number()),
+    limit: v.optional(v.number()),
+  },
+  handler: async (ctx, { secret, path, sinceMs, limit }) => {
+    requireSecret(secret)
     const all = await ctx.db
       .query('clicks')
       .withIndex('by_path', (q) => q.eq('path', path))
@@ -30,8 +41,9 @@ export const byPath = query({
 })
 
 export const distinctPaths = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { secret: v.string() },
+  handler: async (ctx, { secret }) => {
+    requireSecret(secret)
     const rows = await ctx.db.query('clicks').collect()
     const paths = new Map<string, number>()
     for (const r of rows) paths.set(r.path, (paths.get(r.path) ?? 0) + 1)

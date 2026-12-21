@@ -1,17 +1,10 @@
 import { NextResponse } from 'next/server'
-import crypto from 'crypto'
-import { convex } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
-
-const SALT = process.env.IP_HASH_SALT || 'labflow-default-salt-change-me'
-
-function hashIp(ip) {
-  return crypto.createHash('sha256').update(SALT).update(ip).digest('hex').slice(0, 32)
-}
+import { getIp, hashIp } from '@/lib/clientIp'
+import { convex, serverSecret } from '@/lib/convex'
 
 function prefixIp(ip) {
   // IPv4 /24 (truncate last octet) or IPv6 first 4 groups.
-  if (!ip) return 'unknown'
   if (ip.includes(':')) {
     return ip.split(':').slice(0, 4).join(':') + '::/64'
   }
@@ -20,73 +13,45 @@ function prefixIp(ip) {
   return `${parts[0]}.${parts[1]}.${parts[2]}.0/24`
 }
 
-function getIp(request) {
-  const xff = request.headers.get('x-forwarded-for')
-  if (xff) return xff.split(',')[0].trim()
-  const real = request.headers.get('x-real-ip')
-  if (real) return real
-  return '0.0.0.0'
-}
+const isPath = (value) => typeof value === 'string' && /^\/[\w\-./]{0,199}$/.test(value)
+const size = (value) => (Number.isFinite(value) ? Math.max(0, Math.min(100000, value)) : 0)
+const share = (value) => Math.max(0, Math.min(1, value))
 
 export async function POST(request) {
-  let body
-  try {
-    body = await request.json()
-  } catch {
-    return NextResponse.json({ error: 'Invalid body' }, { status: 400 })
-  }
+  const body = await request.json().catch(() => null)
+  if (!isPath(body?.path)) return NextResponse.json({ error: 'Bad path' }, { status: 400 })
 
+  const { type, path } = body
+  const sessionId = typeof body.sessionId === 'string' ? body.sessionId.slice(0, 64) : 'anon'
   const ip = getIp(request)
-  const ipHash = hashIp(ip)
-  const ipPrefix = prefixIp(ip)
-  const userAgent = request.headers.get('user-agent') ?? undefined
-  const referer = request.headers.get('referer') ?? undefined
-  const country = request.headers.get('cloudfront-viewer-country') ?? undefined
-  const city = request.headers.get('cloudfront-viewer-city') ?? undefined
+  const common = { secret: serverSecret(), ipHash: hashIp(ip), path, sessionId }
+  const header = (name, max) => request.headers.get(name)?.slice(0, max)
 
   try {
-    const client = convex()
-    const { type } = body || {}
-
     if (type === 'page') {
-      const { path, sessionId } = body
-      if (typeof path !== 'string' || path.length > 256) {
-        return NextResponse.json({ error: 'Bad path' }, { status: 400 })
-      }
-      await client.mutation(api.visitors.record, {
-        path,
-        ipHash,
-        ipPrefix,
-        userAgent,
-        referer,
-        country,
-        city,
-        sessionId,
+      await convex().mutation(api.visitors.record, {
+        ...common,
+        ipPrefix: prefixIp(ip),
+        userAgent: header('user-agent', 400),
+        referer: header('referer', 400),
+        country: header('cloudfront-viewer-country', 10),
+        city: header('cloudfront-viewer-city', 100),
       })
-      return new NextResponse(null, { status: 204 })
-    }
-
-    if (type === 'click') {
-      const { path, x, y, viewportWidth, viewportHeight, pageHeight, sessionId } = body
-      if (typeof path !== 'string' || typeof x !== 'number' || typeof y !== 'number') {
-        return NextResponse.json({ error: 'Bad click payload' }, { status: 400 })
-      }
-      await client.mutation(api.clicks.record, {
-        path,
-        x: Math.max(0, Math.min(1, x)),
-        y: Math.max(0, Math.min(1, y)),
-        viewportWidth: viewportWidth || 0,
-        viewportHeight: viewportHeight || 0,
-        pageHeight: pageHeight || 0,
-        sessionId: String(sessionId || 'anon'),
+    } else if (type === 'click' && Number.isFinite(body.x) && Number.isFinite(body.y)) {
+      await convex().mutation(api.clicks.record, {
+        ...common,
+        x: share(body.x),
+        y: share(body.y),
+        viewportWidth: size(body.viewportWidth),
+        viewportHeight: size(body.viewportHeight),
+        pageHeight: size(body.pageHeight),
       })
-      return new NextResponse(null, { status: 204 })
+    } else {
+      return NextResponse.json({ error: 'Bad event' }, { status: 400 })
     }
-
-    return NextResponse.json({ error: 'Unknown type' }, { status: 400 })
   } catch (e) {
-    // Tracking failures are fatal-soft — log + return 204 so the client doesn't retry.
+    // Tracking must never disturb a visitor, so the answer is the same.
     console.error('[track] failed:', e?.message)
-    return new NextResponse(null, { status: 204 })
   }
+  return new NextResponse(null, { status: 204 })
 }

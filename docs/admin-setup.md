@@ -73,3 +73,7 @@ Convex itself has nothing to deploy — it already runs in its own cloud. When y
 - The `/24` (IPv4) or `/64` (IPv6) prefix IS stored so you can spot a single ISP / network without identifying individuals.
 - Admin tree is `noindex,nofollow` (in metadata).
 - Tracker skips `/admin/*` so your own admin sessions don't show up in the heatmap.
+
+## This branch
+
+`aivalanche-legacy` serves www.aivalanche.de: the website as it was before Tree-Eqs, with the security fixes of December 2026. It shares its database with www.tree-eqs.com. The Convex functions belong to the `main` branch; `convex/` here is a copy, so never run `npx convex deploy` from this branch. The security rules are in this file on `main`.

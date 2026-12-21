@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { convex } from '@/lib/convex'
+import { requireAdmin } from '@/lib/admin/auth'
+import { convex, serverSecret } from '@/lib/convex'
 import { api } from '@/convex/_generated/api'
 
 export const dynamic = 'force-dynamic'
@@ -7,13 +8,14 @@ export const dynamic = 'force-dynamic'
 async function loadStats() {
   try {
     const client = convex()
+    const secret = serverSecret()
     const [summary, pathStats, waitlistCount, demoList, contactList, recentEmails] = await Promise.all([
-      client.query(api.visitors.summary, {}),
-      client.query(api.visitors.pathStats, {}),
-      client.query(api.waitlist.count, {}),
-      client.query(api.demoRequests.list, {}),
-      client.query(api.contact.list, {}),
-      client.query(api.emails.recent, { limit: 10 }),
+      client.query(api.visitors.summary, { secret }),
+      client.query(api.visitors.pathStats, { secret }),
+      client.query(api.waitlist.count, { secret }),
+      client.query(api.demoRequests.list, { secret }),
+      client.query(api.contact.list, { secret }),
+      client.query(api.emails.recent, { secret, limit: 10 }),
     ])
     return { summary, pathStats, waitlistCount, demos: demoList.length, contacts: contactList.length, recentEmails }
   } catch (e) {
@@ -22,6 +24,7 @@ async function loadStats() {
 }
 
 export default async function AdminHomePage() {
+  await requireAdmin()
   const data = await loadStats()
 
   if (data.error) {
